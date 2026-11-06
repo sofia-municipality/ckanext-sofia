@@ -1,0 +1,16 @@
+{% ckan_extends %}
+
+{#
+  Free-form "custom fields" (extras) that are not part of the scheming schema.
+  Many datasets were created before the schema and keep information there.
+  The scheming form does not show them, and CKAN deletes every extra a saved
+  form does not send, so they are kept editable here.
+#}
+{% block metadata_fields %}
+  {{ super() }}
+  {%- set schema = h.scheming_get_dataset_schema(dataset_type) -%}
+  {%- set schema_fields = schema.dataset_fields | map(attribute='field_name') | list -%}
+  {%- set free_extras = (data.extras or []) | rejectattr('key', 'in', schema_fields) | list -%}
+  <h3>{{ _('Custom Field') }}</h3>
+  {% snippet 'snippets/custom_form_fields.html', extras=free_extras, errors=errors, limit=1 %}
+{% endblock %}

@@ -1,0 +1,27 @@
+{% ckan_extends %}
+
+{#
+  The organisation's "About" page with ckanext-scheming: the labels of
+  choices ("Публична", "Да") instead of the stored values, the logo instead
+  of its file name, the description as Markdown and links as links.
+#}
+{% block primary_content_inner %}
+  {% set group_dict = group_dict if group_dict is defined else c.group_dict %}
+  <dl>
+    {% for f in c.scheming_fields %}
+      {% set value = group_dict[f.field_name] %}
+      <dt>{{ h.scheming_language_text(f.label) }}:</dt>
+      <dd>
+        {%- if not value -%}
+          &nbsp;
+        {%- elif f.field_name == 'image_url' -%}
+          <img src="{{ group_dict.image_display_url or value }}" alt="{{ group_dict.display_name }}" style="max-height: 80px; max-width: 240px;">
+        {%- elif f.field_name == 'description' -%}
+          {{ h.render_markdown(value) }}
+        {%- else -%}
+          {%- snippet 'scheming/snippets/display_field.html', field=f, data=group_dict, entity_type='organization', object_type=group_dict.type -%}
+        {%- endif -%}
+      </dd>
+    {% endfor %}
+  </dl>
+{% endblock %}

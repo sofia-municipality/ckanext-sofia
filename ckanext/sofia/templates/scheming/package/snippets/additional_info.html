@@ -1,0 +1,13 @@
+{% ckan_extends %}
+
+{# Show the free-form extras that are not part of the scheming schema too #}
+{% block package_additional_info %}
+  {{ super() }}
+  {%- set schema_fields = schema.dataset_fields | map(attribute='field_name') | list -%}
+  {%- for extra in (pkg_dict.extras or []) | rejectattr('key', 'in', schema_fields) | sort(attribute='key') -%}
+    <tr rel="dc:relation" resource="_:extra{{ loop.index }}">
+      <th scope="row" class="dataset-label" property="rdfs:label">{{ extra.key }}</th>
+      <td class="dataset-details" property="rdf:value">{{ extra.value }}</td>
+    </tr>
+  {%- endfor -%}
+{% endblock %}
