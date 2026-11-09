@@ -1654,6 +1654,24 @@ msgstr "Все още няма истории с данни."
 msgid "All data stories"
 msgstr "Всички истории с данни"
 
+msgid "News category: news"
+msgstr "Новина"
+
+msgid "News category: analysis"
+msgstr "Анализ"
+
+msgid "News category: report"
+msgstr "Доклад"
+
+msgid "News category: announcement"
+msgstr "Съобщение"
+
+msgid "Category"
+msgstr "Категория"
+
+msgid "Blog"
+msgstr "Блог"
+
 #, python-brace-format
 msgid "{number} more group"
 msgid_plural "{number} more groups"
@@ -1668,6 +1686,12 @@ msgstr "Популярни"
 
 msgid "Datasets: newest, popular, recently updated"
 msgstr "Набори от данни: нови, популярни, последно актуализирани"
+
+msgid "No blog posts yet."
+msgstr "Все още няма публикации в блога."
+
+msgid "Go to the blog"
+msgstr "Виж целия блог"
 
 msgid "Subscribe to the group"
 msgstr "Абонирай се за групата"

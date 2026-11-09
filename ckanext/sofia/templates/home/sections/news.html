@@ -1,0 +1,21 @@
+{# TS 2.2-A: the latest blog posts (ckanext-pages) #}
+{% set posts = h.sofia_latest_news(4) %}
+<section class="sofia-home-block" id="news">
+  <div class="container">
+    <h2>{{ _('Blog') }}</h2>
+    {% if posts %}
+      <ul class="sofia-dataset-block-list">
+        {% for post in posts %}
+          <li>
+            {% if post.category %}<span class="badge sofia-news-{{ post.category }}">{{ h.sofia_news_category_label(post.category) }}</span>{% endif %}
+            <a href="{{ h.url_for('pages.blog_show', page=post.name) }}">{{ post.title }}</a>
+            {% if post.publish_date %}<span class="text-muted small">{{ h.render_datetime(post.publish_date) }}</span>{% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="empty">{{ _('No blog posts yet.') }}</p>
+    {% endif %}
+    <p><a href="{{ h.url_for('pages.blog_index') }}">{{ _('Go to the blog') }} &rarr;</a></p>
+  </div>
+</section>

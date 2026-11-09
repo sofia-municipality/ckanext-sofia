@@ -13,9 +13,9 @@ from ckanext.sofia import access
 
 SECTIONS_OPTION = "ckanext.sofia.home.sections"
 # Sections that exist, in the default order
-AVAILABLE_SECTIONS = ["counters", "groups", "datasets", "stories", "intro"]
+AVAILABLE_SECTIONS = ["counters", "groups", "news", "datasets", "stories", "intro"]
 # Sections that need another plugin
-SECTION_PLUGINS = {"stories": "showcase"}
+SECTION_PLUGINS = {"news": "pages", "stories": "showcase"}
 
 CACHE_SECONDS = 300
 _cache = {}
@@ -93,6 +93,7 @@ def section_labels():
         "counters": tk._("Dataset counters"),
         "groups": tk._("Groups"),
         "datasets": tk._("Datasets: newest, popular, recently updated"),
+        "news": tk._("Blog"),
         "stories": tk._("Data stories"),
         "intro": tk._("Intro Text"),
     }

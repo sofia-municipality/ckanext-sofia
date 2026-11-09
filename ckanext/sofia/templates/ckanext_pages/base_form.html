@@ -1,0 +1,18 @@
+{% ckan_extends %}
+
+{# TS 2.2-A: category of news (blog posts) shown in "Актуално" #}
+{% block extra_pages_form %}
+  {{ super() }}
+  {% if type == 'blog' %}
+    <div class="form-group control-medium">
+      <label class="form-label" for="field-category">{{ _('Category') }}</label>
+      <select class="form-control" id="field-category" name="category">
+        <option value="">—</option>
+        {% for value, label in h.sofia_news_categories() %}
+          <option value="{{ value }}" {{ 'selected' if data.category == value }}>{{ label }}</option>
+        {% endfor %}
+      </select>
+      {% if errors and errors.category %}<span class="error-block">{{ errors.category|join(', ') }}</span>{% endif %}
+    </div>
+  {% endif %}
+{% endblock extra_pages_form %}

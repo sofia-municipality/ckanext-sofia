@@ -11,6 +11,14 @@
   </div>
 {% endblock %}
 
+{# TS 2.2-A/B: news and analyses (ckanext-pages blog) in the main navigation #}
+{% block header_site_navigation_tabs %}
+  {{ super() }}
+  {% if 'get_recent_blog_posts' in h %}
+    {{ h.build_nav_main(('pages.blog_index', _('Blog'), ['pages'])) }}
+  {% endif %}
+{% endblock %}
+
 {# TS 2.2-B: the user's email subscriptions, next to the dashboard #}
 {% block header_dashboard %}
   {{ super() }}

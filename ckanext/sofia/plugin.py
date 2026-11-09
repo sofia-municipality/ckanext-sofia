@@ -4,7 +4,12 @@ from ckan.lib import datapreview
 from ckan.lib.helpers import url_for
 from ckan.lib.plugins import DefaultTranslation
 from ckanext.sofia.logic import action, auth
-from ckanext.sofia import access, datatables, geojson, home, links, metrics, notify, orgtype, reports, request_link, restricted, subscriptions, views
+
+try:
+    from ckanext.pages.interfaces import IPagesSchema
+except ImportError:  # ckanext-pages is not installed
+    IPagesSchema = None
+from ckanext.sofia import access, datatables, geojson, home, links, metrics, news, notify, orgtype, reports, request_link, restricted, subscriptions, views
 
 # Declares the ckanext.sofia.* options (config_declaration.yaml)
 @toolkit.blanket.config_declarations
@@ -20,6 +25,12 @@ class SofiaPlugin(plugins.SingletonPlugin, DefaultTranslation):
     plugins.implements(plugins.IPackageController, inherit=True)
     plugins.implements(plugins.IMiddleware, inherit=True)
     plugins.implements(plugins.IOrganizationController, inherit=True)
+    if IPagesSchema:
+        plugins.implements(IPagesSchema, inherit=True)
+
+    # IPagesSchema: category of news posts
+    def update_pages_schema(self, schema):
+        return news.update_pages_schema(schema)
 
     # IFacets
     def dataset_facets(self, facets_dict, package_type):
@@ -122,6 +133,7 @@ class SofiaPlugin(plugins.SingletonPlugin, DefaultTranslation):
         helpers.update(links.get_helpers())
         helpers.update(home.get_helpers())
         helpers.update(subscriptions.get_helpers())
+        helpers.update(news.get_helpers())
         helpers.update({
             'popular_datasets': self.popular_datasets,
             'newest_datasets': self.newest_datasets,
