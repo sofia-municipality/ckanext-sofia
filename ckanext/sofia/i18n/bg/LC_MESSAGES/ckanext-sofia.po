@@ -1675,6 +1675,736 @@ msgstr "Календар"
 msgid "Blog"
 msgstr "Блог"
 
+# ckanext-pages (pages and blog)
+
+msgid "Page name already exists in database"
+msgstr "Страница с това име вече съществува"
+
+#, python-format
+msgid "User %s not authorized to read this page"
+msgstr "Потребителят %s няма право да чете тази страница"
+
+#, python-format
+msgid "Unauthorized to read organization %s"
+msgstr "Нямате право да четете организацията %s"
+
+msgid "Page Not Found"
+msgstr "Страницата не е намерена"
+
+msgid "Unauthorized to delete page"
+msgstr "Нямате право да изтриете страницата"
+
+#, python-format
+msgid "Unauthorized to read group %s"
+msgstr "Нямате право да четете групата %s"
+
+#, python-brace-format
+msgid "ERROR: View not found {view_id}"
+msgstr "ГРЕШКА: изгледът {view_id} не е намерен"
+
+msgid "Unauthorized to create or edit a page"
+msgstr "Нямате право да създавате или редактирате страници"
+
+msgid "Only Posting is availiable"
+msgstr "Разрешено е само изпращане (POST)"
+
+#, python-format
+msgid "Unauthorized to upload file %s"
+msgstr "Нямате право да качите файла %s"
+
+msgid "Pages"
+msgstr "Страници"
+
+msgid "What are Pages?"
+msgstr "Какво са страниците?"
+
+msgid "<p>Pages are are simple way to add extra pages to your ckan instance. You can assign an order to them.</p>"
+msgstr "<p>Страниците са лесен начин да добавите допълнителни страници в портала. Можете да зададете реда им в менюто.</p>"
+
+msgid "<p>Pages are a simple way to add extra pages to your ckan instance. You can assign an order to them.</p>"
+msgstr "<p>Страниците са лесен начин да добавите допълнителни страници в портала. Можете да зададете реда им в менюто.</p>"
+
+msgid "Add Blog Article"
+msgstr "Добавяне на публикация"
+
+msgid "Edit Blog Article"
+msgstr "Редакция на публикация"
+
+msgid "eg. Blog Article Title"
+msgstr "напр. Заглавие на публикацията"
+
+msgid "Add page"
+msgstr "Добавяне на страница"
+
+msgid "Edit page"
+msgstr "Редакция на страница"
+
+msgid "eg. Page Title"
+msgstr "напр. Заглавие на страницата"
+
+msgid "Publish Date"
+msgstr "Дата на публикуване"
+
+msgid "Menu Order"
+msgstr "Позиция в менюто"
+
+msgid "Not in Menu"
+msgstr "Не е в менюто"
+
+msgid "Content"
+msgstr "Съдържание"
+
+msgid "Enter content here"
+msgstr "Въведете съдържанието тук"
+
+msgid "My content"
+msgstr "Моето съдържание"
+
+msgid "Are you sure you want to delete this Page?"
+msgstr "Сигурни ли сте, че искате да изтриете тази страница?"
+
+msgid "This page currently has no content"
+msgstr "Тази страница все още няма съдържание"
+
+msgid "More"
+msgstr "Още"
+
+msgid "Edit Article"
+msgstr "Редакция на публикацията"
+
+msgid "Blog Articles"
+msgstr "Публикации"
+
+msgid "<p>Add blog articles to CKAN here.</p>"
+msgstr "<p>Тук добавяте публикации в блога.</p>"
+
+msgid "Add Article"
+msgstr "Добавяне на публикация"
+
+#, python-brace-format
+msgid "Are you sure you want to delete page - {name}?"
+msgstr "Сигурни ли сте, че искате да изтриете страницата „{name}“?"
+
+msgid "Edit Page"
+msgstr "Редакция на страницата"
+
+msgid "There are currently no blog articles here"
+msgstr "Все още няма публикации"
+
+msgid "There are currently no pages here"
+msgstr "Все още няма страници"
+
+#, python-brace-format
+msgid "{actor} updated page at {date}"
+msgstr "{actor} промени страницата на {date}"
+
+msgid "Restore"
+msgstr "Възстановяване"
+
+msgid "Active Revision"
+msgstr "Текуща версия"
+
+msgid "This blog currently has no revisions"
+msgstr "Тази публикация няма предишни версии"
+
+msgid "Revisions"
+msgstr "Версии"
+
+msgid "Header Order"
+msgstr "Позиция в горното меню"
+
+msgid "View Page"
+msgstr "Към страницата"
+
+msgid "This page currently has no revisions"
+msgstr "Тази страница няма предишни версии"
+
+msgid "Unauthorized to view this page"
+msgstr "Нямате право да видите тази страница"
+
+msgid "Revision not found"
+msgstr "Версията не е намерена"
+
+# ckanext-showcase ("Истории с данни")
+
+#, python-brace-format
+msgid "User not authorized to edit {showcase_id}"
+msgstr "Нямате право да редактирате {showcase_id}"
+
+msgid "Showcase not found"
+msgstr "Историята с данни не е намерена"
+
+msgid "Unauthorized to read showcase"
+msgstr "Нямате право да видите историята с данни"
+
+msgid "Unauthorized to delete showcase"
+msgstr "Нямате право да изтриете историята с данни"
+
+msgid "Showcase has been deleted."
+msgstr "Историята с данни е изтрита."
+
+#, python-brace-format
+msgid "Parameter '{parameter_name}' is not an integer"
+msgstr "Параметърът „{parameter_name}“ не е цяло число"
+
+msgid "User not authorized to view page"
+msgstr "Нямате право да видите страницата"
+
+msgid "Unauthorized to perform that action"
+msgstr "Нямате право да извършите това действие"
+
+#, python-brace-format
+msgid "User '{user_name}' not found."
+msgstr "Потребителят „{user_name}“ не е намерен."
+
+msgid "The user is not a Showcase Admin"
+msgstr "Потребителят не е администратор на истории с данни"
+
+msgid "The user is no longer a Showcase Admin"
+msgstr "Потребителят вече не е администратор на истории с данни"
+
+msgid "Confirm Remove"
+msgstr "Потвърждаване на премахването"
+
+msgid "Add an Existing User"
+msgstr "Добавяне на съществуващ потребител"
+
+msgid "Add User"
+msgstr "Добавяне на потребител"
+
+msgid "<p><strong>Showcase Admin:</strong> Can create and remove showcases. Can add and remove datasets from showcases.</p>"
+msgstr "<p><strong>Администратор на истории с данни:</strong> създава и изтрива истории с данни, добавя и премахва набори от тях.</p>"
+
+#, python-brace-format
+msgid "{site_title} statistics"
+msgstr "Статистика на {site_title}"
+
+msgid "Showcases - Add datasets"
+msgstr "Истории с данни – добавяне на набори"
+
+msgid "No datasets could be found"
+msgstr "Не са намерени набори от данни"
+
+msgid "Manage datasets"
+msgstr "Управление на наборите"
+
+msgid "External link"
+msgstr "Външна връзка"
+
+msgid "Submitted By"
+msgstr "Предложено от"
+
+msgid "Submitted by"
+msgstr "Предложено от"
+
+msgid "Submitter Email"
+msgstr "Имейл на предложилия"
+
+msgid "Launch website"
+msgstr "Към сайта"
+
+#, python-format
+msgid "Sysadmins can manage Showcase Admins from the <a href='%(url)s'>Showcase configuration page</a>."
+msgstr "Системните администратори управляват администраторите на истории с данни от <a href='%(url)s'>настройките на историите с данни</a>."
+
+# ckanext-scheming (dataset and organisation forms)
+
+#, python-brace-format
+msgid "Update {page}"
+msgstr "Запазване на {page}"
+
+msgid "Next"
+msgstr "Напред"
+
+msgid "No organization"
+msgstr "Без организация"
+
+msgid "These fields have been removed, click update below to save your changes."
+msgstr "Тези полета са премахнати; натиснете „Запази“ по-долу, за да запазите промените."
+
+msgid "These fields have been removed."
+msgstr "Тези полета са премахнати."
+
+msgid "Are you sure you want to delete this Organization?"
+msgstr "Сигурни ли сте, че искате да изтриете тази организация?"
+
+#, python-format
+msgid "unexpected choice \"%s\""
+msgstr "неочаквана стойност „%s“"
+
+msgid "expecting list of strings"
+msgstr "очаква се списък от текстове"
+
+msgid "Select at least one"
+msgstr "Изберете поне една стойност"
+
+msgid "Time format incorrect"
+msgstr "Неправилен формат на часа"
+
+msgid "Date is required when a time is provided"
+msgstr "Когато е въведен час, датата е задължителна"
+
+#, python-brace-format
+msgid "Unsupported value for JSON field: {}"
+msgstr "Неподдържана стойност за JSON поле: {}"
+
+#, python-brace-format
+msgid "Invalid JSON string: {}"
+msgstr "Невалиден JSON текст: {}"
+
+#, python-brace-format
+msgid "Invalid JSON object: {}"
+msgstr "Невалиден JSON обект: {}"
+
+#, python-brace-format
+msgid "Unsupported type for JSON field: {}"
+msgstr "Неподдържан тип за JSON поле: {}"
+
+#, python-format
+msgid "invalid type for repeating text: %r"
+msgstr "невалиден тип за повтарящ се текст: %r"
+
+#, python-format
+msgid "invalid encoding for \"%s\" value"
+msgstr "невалидно кодиране на стойността „%s“"
+
+msgid "Page not found"
+msgstr "Страницата не е намерена"
+
+# ckanext-pdfview
+
+msgid "Your browser does not support object tags."
+msgstr "Браузърът ви не може да покаже PDF документа."
+
+msgid "PDF url"
+msgstr "Адрес на PDF"
+
+msgid "eg. http://example.com/document.pdf (if blank uses resource url)"
+msgstr "напр. http://example.com/document.pdf (ако е празно, се използва адресът на ресурса)"
+
+# activity (CKAN core plugin)
+
+msgid "No activity found for this type"
+msgstr "Няма активност от този вид"
+
+msgid "All activity types"
+msgstr "Всички видове активност"
+
+msgid "Newer activities"
+msgstr "По-нови"
+
+msgid "Older activities"
+msgstr "По-стари"
+
+msgid "Changed the image URL of"
+msgstr "Промени адреса на изображението на"
+
+msgid "from"
+msgstr "от"
+
+msgid "to"
+msgstr "на"
+
+msgid "Removed the image URL from"
+msgstr "Премахна адреса на изображението от"
+
+msgid "No fields were updated. See the metadata diff for more details."
+msgstr "Няма променени полета. Вижте разликите в метаданните за подробности."
+
+#, python-brace-format
+msgid "Changed title to {title_link} (previously {old_title})"
+msgstr "Промени заглавието на {title_link} (преди: {old_title})"
+
+#, python-brace-format
+msgid "Updated description of {org_link} from <br class=\"line-height2\"><blockquote>{old_description}</blockquote> to <br class=\"line-height2\"><blockquote>{new_description}</blockquote>"
+msgstr "Промени описанието на {org_link} от <br class=\"line-height2\"><blockquote>{old_description}</blockquote> на <br class=\"line-height2\"><blockquote>{new_description}</blockquote>"
+
+#, python-brace-format
+msgid "Updated description of {org_link} to <br class=\"line-height2\"><blockquote>{new_description}</blockquote>"
+msgstr "Промени описанието на {org_link} на <br class=\"line-height2\"><blockquote>{new_description}</blockquote>"
+
+#, python-brace-format
+msgid "Removed description from {org_link}"
+msgstr "Премахна описанието на {org_link}"
+
+#, python-brace-format
+msgid "Updated description of {group_link} from <br class=\"line-height2\"><blockquote>{old_description}</blockquote> to <br class=\"line-height2\"><blockquote>{new_description}</blockquote>"
+msgstr "Промени описанието на {group_link} от <br class=\"line-height2\"><blockquote>{old_description}</blockquote> на <br class=\"line-height2\"><blockquote>{new_description}</blockquote>"
+
+#, python-brace-format
+msgid "Updated description of {group_link} to <br class=\"line-height2\"><blockquote>{new_description}</blockquote>"
+msgstr "Промени описанието на {group_link} на <br class=\"line-height2\"><blockquote>{new_description}</blockquote>"
+
+#, python-brace-format
+msgid "Removed description from {group_link}"
+msgstr "Премахна описанието на {group_link}"
+
+#, python-brace-format
+msgid "Deleted resource {resource_link} from {pkg_link}"
+msgstr "Изтри ресурса {resource_link} от {pkg_link}"
+
+#, python-brace-format
+msgid "Set visibility of {pkg_link} to {visibility}"
+msgstr "Промени видимостта на {pkg_link} на {visibility}"
+
+#, python-brace-format
+msgid "Added field <q>{key}</q> with value <q>{value}</q> to {pkg_link}"
+msgstr "Добави полето <q>{key}</q> със стойност <q>{value}</q> към {pkg_link}"
+
+#, python-brace-format
+msgid "Added field <q>{key}</q> to {pkg_link}"
+msgstr "Добави полето <q>{key}</q> към {pkg_link}"
+
+#, python-brace-format
+msgid "Added the following fields to {pkg_link}"
+msgstr "Добави следните полета към {pkg_link}"
+
+#, python-brace-format
+msgid "{key} with value {value}"
+msgstr "{key} със стойност {value}"
+
+#, python-brace-format
+msgid "Changed value of field <q>{key}</q> to <q>{new_val}</q> (previously <q>{old_val}</q>) in {pkg_link}"
+msgstr "Промени стойността на полето <q>{key}</q> на <q>{new_val}</q> (преди: <q>{old_val}</q>) в {pkg_link}"
+
+#, python-brace-format
+msgid "Changed value of field <q>{key}</q> to <q>{new_val}</q> in {pkg_link}"
+msgstr "Промени стойността на полето <q>{key}</q> на <q>{new_val}</q> в {pkg_link}"
+
+#, python-brace-format
+msgid "Removed field <q>{key}</q> from {pkg_link}"
+msgstr "Премахна полето <q>{key}</q> от {pkg_link}"
+
+#, python-brace-format
+msgid "Removed the following fields from {pkg_link}"
+msgstr "Премахна следните полета от {pkg_link}"
+
+#, python-brace-format
+msgid "Set author of {pkg_link} to {new_author} (previously {old_author})"
+msgstr "Промени автора на {pkg_link} на {new_author} (преди: {old_author})"
+
+#, python-brace-format
+msgid "Set author of {pkg_link} to {new_author}"
+msgstr "Зададе автор на {pkg_link}: {new_author}"
+
+#, python-brace-format
+msgid "Removed author from {pkg_link}"
+msgstr "Премахна автора на {pkg_link}"
+
+msgid "Changed the source URL of"
+msgstr "Промени адреса на източника на"
+
+msgid "Removed the source URL from"
+msgstr "Премахна адреса на източника от"
+
+#, python-brace-format
+msgid "Renamed resource {old_resource_link} to {new_resource_link} in {pkg_link}"
+msgstr "Преименува ресурса {old_resource_link} на {new_resource_link} в {pkg_link}"
+
+#, python-brace-format
+msgid "Removed tag {tag_link} from {pkg_link}"
+msgstr "Премахна тага {tag_link} от {pkg_link}"
+
+#, python-brace-format
+msgid "Removed the following tags from {pkg_link}"
+msgstr "Премахна следните тагове от {pkg_link}"
+
+#, python-brace-format
+msgid "Added tag {tag_link} to {pkg_link}"
+msgstr "Добави тага {tag_link} към {pkg_link}"
+
+#, python-brace-format
+msgid "Added the following tags to {pkg_link}"
+msgstr "Добави следните тагове към {pkg_link}"
+
+#, python-brace-format
+msgid "Added resource {resource_link} to {pkg_link}"
+msgstr "Добави ресурса {resource_link} към {pkg_link}"
+
+#, python-brace-format
+msgid "Changed value of field <q>{key}</q> to <q>{value}</q> in {pkg_link}"
+msgstr "Промени стойността на полето <q>{key}</q> на <q>{value}</q> в {pkg_link}"
+
+msgid "Set format of resource"
+msgstr "Промени формата на ресурса"
+
+msgid "in"
+msgstr "в"
+
+msgid "(previously"
+msgstr "(преди:"
+
+msgid "Set author email of"
+msgstr "Промени имейла на автора на"
+
+msgid "( previously"
+msgstr "(преди:"
+
+msgid "Removed author email from"
+msgstr "Премахна имейла на автора от"
+
+msgid "Moved"
+msgstr "Премести"
+
+#, python-brace-format
+msgid "Set maintainer of {pkg_link} to {new_maintainer} (previously {old_maintainer})"
+msgstr "Промени отговорника на {pkg_link} на {new_maintainer} (преди: {old_maintainer})"
+
+#, python-brace-format
+msgid "Set maintainer of {pkg_link} to {new_maintainer}"
+msgstr "Зададе отговорник на {pkg_link}: {new_maintainer}"
+
+#, python-brace-format
+msgid "Removed maintainer from {pkg_link}"
+msgstr "Премахна отговорника на {pkg_link}"
+
+#, python-brace-format
+msgid "Changed the version of {pkg_link} to {new_version} (previously {old_version})"
+msgstr "Промени версията на {pkg_link} на {new_version} (преди: {old_version})"
+
+#, python-brace-format
+msgid "Removed the version from {pkg_link}"
+msgstr "Премахна версията на {pkg_link}"
+
+#, python-brace-format
+msgid "Changed the version of {pkg_link} to {new_version}"
+msgstr "Промени версията на {pkg_link} на {new_version}"
+
+#, python-brace-format
+msgid "Moved {pkg_link} from organization {old_org_link} to organization {new_org_link}"
+msgstr "Премести {pkg_link} от организацията {old_org_link} в организацията {new_org_link}"
+
+#, python-brace-format
+msgid "Removed {pkg_link} from organization {old_org_link}"
+msgstr "Премахна {pkg_link} от организацията {old_org_link}"
+
+#, python-brace-format
+msgid "Added {pkg_link} to organization {new_org_link}"
+msgstr "Добави {pkg_link} към организацията {new_org_link}"
+
+#, python-brace-format
+msgid "Uploaded a new file to resource {resource_link} in {pkg_link}"
+msgstr "Качи нов файл в ресурса {resource_link} в {pkg_link}"
+
+msgid "Set maintainer email of"
+msgstr "Промени имейла на отговорника на"
+
+msgid "Removed maintainer email from"
+msgstr "Премахна имейла на отговорника от"
+
+#, python-brace-format
+msgid "Added field <q>{key}</q> with value <q>{value}</q> to resource {resource_link} in {pkg_link}"
+msgstr "Добави полето <q>{key}</q> със стойност <q>{value}</q> към ресурса {resource_link} в {pkg_link}"
+
+#, python-brace-format
+msgid "Added field <q>{key}</q> to resource {resource_link} in {pkg_link}"
+msgstr "Добави полето <q>{key}</q> към ресурса {resource_link} в {pkg_link}"
+
+#, python-brace-format
+msgid "Added the following fields to resource {resource_link} in {pkg_link}"
+msgstr "Добави следните полета към ресурса {resource_link} в {pkg_link}"
+
+#, python-brace-format
+msgid "Removed field <q>{key}</q> from resource {resource_link} in {pkg_link}"
+msgstr "Премахна полето <q>{key}</q> от ресурса {resource_link} в {pkg_link}"
+
+#, python-brace-format
+msgid "Removed the following fields from resource {resource_link} in {pkg_link}"
+msgstr "Премахна следните полета от ресурса {resource_link} в {pkg_link}"
+
+#, python-brace-format
+msgid "Changed value of field <q>{key}</q> of resource {resource_link} to <q>{new_val}</q> (previously <q>{old_val}</q>) in {pkg_link}"
+msgstr "Промени стойността на полето <q>{key}</q> на ресурса {resource_link} на <q>{new_val}</q> (преди: <q>{old_val}</q>) в {pkg_link}"
+
+#, python-brace-format
+msgid "Changed value of field <q>{key}</q> to <q>{new_val}</q> in resource {resource_link} in {pkg_link}"
+msgstr "Промени стойността на полето <q>{key}</q> на <q>{new_val}</q> в ресурса {resource_link} в {pkg_link}"
+
+#, python-brace-format
+msgid "Removed the value of field <q>{key}</q> in resource {resource_link} in {pkg_link}"
+msgstr "Премахна стойността на полето <q>{key}</q> в ресурса {resource_link} в {pkg_link}"
+
+#, python-brace-format
+msgid "Updated description of {pkg_link} from <br class=\"line-height2\"><blockquote>{old_notes}</blockquote> to <br class=\"line-height2\"><blockquote>{new_notes}</blockquote>"
+msgstr "Промени описанието на {pkg_link} от <br class=\"line-height2\"><blockquote>{old_notes}</blockquote> на <br class=\"line-height2\"><blockquote>{new_notes}</blockquote>"
+
+#, python-brace-format
+msgid "Updated description of {pkg_link} to <br class=\"line-height2\"><blockquote>{new_notes}</blockquote>"
+msgstr "Промени описанието на {pkg_link} на <br class=\"line-height2\"><blockquote>{new_notes}</blockquote>"
+
+#, python-brace-format
+msgid "Removed description from {pkg_link}"
+msgstr "Премахна описанието на {pkg_link}"
+
+msgid "Changed the license of"
+msgstr "Промени лиценза на"
+
+#, python-brace-format
+msgid "Updated description of resource {resource_link} in {pkg_link} to <br class=\"line-height2\"><blockquote>{new_desc}</blockquote>"
+msgstr "Промени описанието на ресурса {resource_link} в {pkg_link} на <br class=\"line-height2\"><blockquote>{new_desc}</blockquote>"
+
+#, python-brace-format
+msgid "Removed description from resource {resource_link} in {pkg_link}"
+msgstr "Премахна описанието на ресурса {resource_link} в {pkg_link}"
+
+#, python-brace-format
+msgid "Updated description of resource {resource_link} in {pkg_link} from <br class=\"line-height2\"><blockquote>{old_desc}</blockquote> to <br class=\"line-height2\"><blockquote>{new_desc}</blockquote>"
+msgstr "Промени описанието на ресурса {resource_link} в {pkg_link} от <br class=\"line-height2\"><blockquote>{old_desc}</blockquote> на <br class=\"line-height2\"><blockquote>{new_desc}</blockquote>"
+
+#, python-brace-format
+msgid "{actor} updated resource view {view_link}"
+msgstr "{actor} промени изгледа {view_link}"
+
+#, python-brace-format
+msgid "{actor} deleted resource view \"{view_title}\" for resource {resource_link}"
+msgstr "{actor} изтри изгледа „{view_title}“ на ресурса {resource_link}"
+
+#, python-brace-format
+msgid "{actor} created the {dataset_type} {dataset}"
+msgstr "{actor} създаде {dataset_type} {dataset}"
+
+msgid "View this version"
+msgstr "Към тази версия"
+
+#, python-brace-format
+msgid "{actor} deleted the {dataset_type} {dataset}"
+msgstr "{actor} изтри {dataset_type} {dataset}"
+
+#, python-brace-format
+msgid "{actor} created resource view {view_link}"
+msgstr "{actor} създаде изгледа {view_link}"
+
+#, python-brace-format
+msgid "{actor} updated the {dataset_type} {dataset}"
+msgstr "{actor} промени {dataset_type} {dataset}"
+
+msgid "No activity found"
+msgstr "Няма активност"
+
+msgid "Search followee"
+msgstr "Търсене в следваните"
+
+# stats (CKAN core plugin, /stats)
+
+msgid "Total number of Datasets"
+msgstr "Общ брой набори от данни"
+
+msgid "Total Number of Datasets"
+msgstr "Общ брой набори от данни"
+
+msgid "Date"
+msgstr "Дата"
+
+msgid "Total datasets"
+msgstr "Общо набори"
+
+msgid "Dataset Revisions per Week"
+msgstr "Промени в наборите по седмици"
+
+msgid "All dataset revisions"
+msgstr "Всички промени"
+
+msgid "New datasets"
+msgstr "Нови набори"
+
+msgid "Most Edited Datasets"
+msgstr "Най-често променяни набори"
+
+msgid "Number of edits"
+msgstr "Брой промени"
+
+msgid "No edited datasets"
+msgstr "Няма променени набори"
+
+msgid "Users Creating Most Datasets"
+msgstr "Потребители с най-много създадени набори"
+
+# CKAN core templates left empty by its Bulgarian translation
+
+#, python-brace-format
+msgid "Manage resource: {name}"
+msgstr "Управление на ресурса: {name}"
+
+msgid "Resource Type"
+msgstr "Вид ресурс"
+
+msgid "Select a type…"
+msgstr "Изберете вид…"
+
+msgid "Sorry, Resource View cannot be displayed if it doesn't provide its own iframe in the view template."
+msgstr "Изгледът не може да се покаже, защото шаблонът му няма собствен iframe."
+
+msgid "Style"
+msgstr "Стил"
+
+msgid "Site Tag Logo"
+msgstr "Лого на сайта"
+
+msgid "My useful help text"
+msgstr "Моят помощен текст"
+
+msgid "Year"
+msgstr "Година"
+
+msgid "Data Type"
+msgstr "Вид данни"
+
+msgid "[Choose Data Type]"
+msgstr "[Изберете вид данни]"
+
+msgid "Private data"
+msgstr "Частни данни"
+
+msgid "Not private data"
+msgstr "Публични данни"
+
+msgid "Slug"
+msgstr "Кратко име (URL)"
+
+#, python-brace-format
+msgid "found for \"{query}\""
+msgstr "намерени за „{query}“"
+
+msgid "You are no longer a member of this group."
+msgstr "Вече не сте член на тази група."
+
+msgid "Invalid URL"
+msgstr "Невалиден адрес"
+
+# Plural forms (ungettext) of ckanext-showcase and of counts it shows
+
+#, python-brace-format
+msgid "{number} showcase found for '{query}'"
+msgid_plural "{number} showcases found for '{query}'"
+msgstr[0] "{number} история с данни за „{query}“"
+msgstr[1] "{number} истории с данни за „{query}“"
+
+#, python-brace-format
+msgid "{number} showcase found"
+msgid_plural "{number} showcases found"
+msgstr[0] "{number} история с данни"
+msgstr[1] "{number} истории с данни"
+
+msgid "showcase"
+msgid_plural "showcases"
+msgstr[0] "история с данни"
+msgstr[1] "истории с данни"
+
+msgid "dataset"
+msgid_plural "datasets"
+msgstr[0] "набор от данни"
+msgstr[1] "набора от данни"
+
+msgid "organization"
+msgid_plural "organizations"
+msgstr[0] "организация"
+msgstr[1] "организации"
+
+msgid "group"
+msgid_plural "groups"
+msgstr[0] "група"
+msgstr[1] "групи"
+
 #, python-brace-format
 msgid "{number} more group"
 msgid_plural "{number} more groups"
@@ -1695,6 +2425,12 @@ msgstr "Все още няма публикации в блога."
 
 msgid "Go to the blog"
 msgstr "Виж целия блог"
+
+#, python-brace-format
+msgid "{number} organization found"
+msgid_plural "{number} organizations found"
+msgstr[0] "{number} намерена организация"
+msgstr[1] "{number} намерени организации"
 
 msgid "Subscribe to the group"
 msgstr "Абонирай се за групата"
@@ -1742,3 +2478,9 @@ msgstr "Отпиши се от организацията „{}“"
 
 msgid "datasets"
 msgstr "набора от данни"
+
+msgid "About the organisation"
+msgstr "За организацията"
+
+msgid "About the group"
+msgstr "За групата"

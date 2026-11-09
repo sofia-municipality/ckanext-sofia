@@ -1,0 +1,4 @@
+{% ckan_extends %}
+
+{# "За организацията" in the page title, not CKAN's "За портала" #}
+{% block subtitle %}{{ super()|replace(_('About'), _('About the organisation'), 1) }}{% endblock %}

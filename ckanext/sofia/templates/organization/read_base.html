@@ -5,3 +5,8 @@
   {{ super() }}
   {% snippet 'snippets/subscribe_button.html', filter_type='organization', filter_value=group_dict.name %}
 {% endblock %}
+
+{# The "About" tab: "За организацията", not CKAN's "За портала" (the only "За портала" in the tabs) #}
+{% block content_primary_nav %}
+  {{ super()|replace(_('About'), _('About the organisation'), 1) }}
+{% endblock %}
