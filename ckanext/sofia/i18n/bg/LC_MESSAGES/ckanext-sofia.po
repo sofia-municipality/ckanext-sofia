@@ -1345,6 +1345,84 @@ msgstr "Физическо лице"
 msgid "Organisation type"
 msgstr "Тип организация"
 
+msgid "New dataset: {}"
+msgstr "Нов набор от данни: {}"
+
+msgid "Dataset changed: {}"
+msgstr "Променен набор от данни: {}"
+
+msgid "New user: {}"
+msgstr "Нов потребител: {}"
+
+msgid "{user} created the dataset \"{title}\".\n\n{url}"
+msgstr "{user} създаде набора „{title}“.\n\n{url}"
+
+msgid "{user} changed the dataset \"{title}\".\n\n{url}"
+msgstr "{user} промени набора „{title}“.\n\n{url}"
+
+msgid "The user {name} ({fullname}) registered.\n\n{url}"
+msgstr "Регистрира се потребителят {name} ({fullname}).\n\n{url}"
+
+msgid "Group"
+msgstr "Група"
+
+msgid "Tag"
+msgstr "Таг"
+
+msgid "You must be logged in to subscribe."
+msgstr "Трябва да влезете в профила си, за да се абонирате."
+
+msgid "Unknown subscription type"
+msgstr "Непознат вид абонамент"
+
+msgid "Missing value"
+msgstr "Липсва стойност"
+
+msgid "Unknown access level"
+msgstr "Непознато ниво на достъп"
+
+msgid "Subscription not found"
+msgstr "Абонаментът не е намерен"
+
+msgid "Not authorized to delete this subscription"
+msgstr "Нямате право да изтриете този абонамент"
+
+msgid "The dataset \"{title}\" matches your subscription to {type} \"{value}\".\n\n{url}\n\nManage your subscriptions: {manage_url}"
+msgstr "Наборът „{title}“ отговаря на абонамента ви за {type} „{value}“.\n\n{url}\n\nУправление на абонаментите: {manage_url}"
+
+msgid "Subscribed. You will get an email when a matching dataset is published or changed."
+msgstr "Абонирахте се. Ще получавате имейл, когато бъде публикуван или променен подходящ набор."
+
+msgid "Could not subscribe: {}"
+msgstr "Абонаментът не беше създаден: {}"
+
+msgid "Subscription removed."
+msgstr "Абонаментът е премахнат."
+
+msgid "Stop the emails"
+msgstr "Спрете имейлите"
+
+msgid "Get an email when a matching dataset is published or changed"
+msgstr "Получавайте имейл, когато бъде публикуван или променен подходящ набор"
+
+msgid "My subscriptions"
+msgstr "Моите абонаменти"
+
+msgid "You get an email when a dataset matching one of these is published or changed. Subscribe from the dataset search (filter by a group, organisation, tag or access level) or from a group or organisation page."
+msgstr "Получавате имейл, когато бъде публикуван или променен набор, който отговаря на някой от тези абонаменти. Абонирайте се от търсенето на набори (с филтър по група, организация, таг или ниво на достъп) или от страницата на група или организация."
+
+msgid "Type"
+msgstr "Вид"
+
+msgid "Value"
+msgstr "Стойност"
+
+msgid "Unsubscribe"
+msgstr "Отписване"
+
+msgid "You have no subscriptions."
+msgstr "Нямате абонаменти."
+
 #, python-brace-format
 msgid "{number} more group"
 msgid_plural "{number} more groups"
@@ -1359,6 +1437,50 @@ msgstr "Популярни"
 
 msgid "Datasets: newest, popular, recently updated"
 msgstr "Набори от данни: нови, популярни, последно актуализирани"
+
+msgid "Subscribe to the group"
+msgstr "Абонирай се за групата"
+
+msgid "Unsubscribe from the group"
+msgstr "Отпиши се от групата"
+
+msgid "Subscribe to the organisation"
+msgstr "Абонирай се за организацията"
+
+msgid "Unsubscribe from the organisation"
+msgstr "Отпиши се от организацията"
+
+#, python-brace-format
+msgid "Subscribe to the tag “{}”"
+msgstr "Абонирай се за етикета „{}“"
+
+#, python-brace-format
+msgid "Unsubscribe from the tag “{}”"
+msgstr "Отпиши се от етикета „{}“"
+
+#, python-brace-format
+msgid "Subscribe to the datasets “{}”"
+msgstr "Абонирай се за наборите „{}“"
+
+#, python-brace-format
+msgid "Unsubscribe from the datasets “{}”"
+msgstr "Отпиши се от наборите „{}“"
+
+#, python-brace-format
+msgid "Subscribe to the group “{}”"
+msgstr "Абонирай се за групата „{}“"
+
+#, python-brace-format
+msgid "Unsubscribe from the group “{}”"
+msgstr "Отпиши се от групата „{}“"
+
+#, python-brace-format
+msgid "Subscribe to the organisation “{}”"
+msgstr "Абонирай се за организацията „{}“"
+
+#, python-brace-format
+msgid "Unsubscribe from the organisation “{}”"
+msgstr "Отпиши се от организацията „{}“"
 
 msgid "datasets"
 msgstr "набора от данни"

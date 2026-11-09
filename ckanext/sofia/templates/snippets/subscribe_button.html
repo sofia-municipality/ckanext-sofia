@@ -1,0 +1,35 @@
+{#
+  Subscribe by email to datasets matching a filter (TS 2.2-B).
+
+  filter_type - groups, organization, tags or access_level
+  filter_value - the group/organisation name, tag or level
+  label - name of the group, organisation, tag or level (not needed on
+          the group or organisation page itself)
+#}
+{%- set texts = {
+  'groups': (_('Subscribe to the group “{}”').format(label), _('Unsubscribe from the group “{}”').format(label))
+            if label else (_('Subscribe to the group'), _('Unsubscribe from the group')),
+  'organization': (_('Subscribe to the organisation “{}”').format(label), _('Unsubscribe from the organisation “{}”').format(label))
+                  if label else (_('Subscribe to the organisation'), _('Unsubscribe from the organisation')),
+  'tags': (_('Subscribe to the tag “{}”').format(label), _('Unsubscribe from the tag “{}”').format(label)),
+  'access_level': (_('Subscribe to the datasets “{}”').format(label), _('Unsubscribe from the datasets “{}”').format(label)),
+}[filter_type] -%}
+{%- set sub = h.sofia_user_subscription(filter_type, filter_value) -%}
+{%- if sub -%}
+  <form method="post" action="{{ h.url_for('sofia_subscriptions.unsubscribe', id=sub.id) }}" class="d-inline sofia-subscribe">
+    {{ h.csrf_input() }}
+    <button type="submit" class="btn btn-sm btn-outline-secondary" title="{{ _('Stop the emails') }}">
+      <i class="fa fa-bell-slash"></i> {{ texts[1] }}
+    </button>
+  </form>
+{%- else -%}
+  <form method="post" action="{{ h.url_for('sofia_subscriptions.subscribe') }}" class="d-inline sofia-subscribe">
+    {{ h.csrf_input() }}
+    <input type="hidden" name="filter_type" value="{{ filter_type }}">
+    <input type="hidden" name="filter_value" value="{{ filter_value }}">
+    <input type="hidden" name="came_from" value="{{ request.full_path }}">
+    <button type="submit" class="btn btn-sm btn-outline-primary" title="{{ _('Get an email when a matching dataset is published or changed') }}">
+      <i class="fa fa-bell"></i> {{ texts[0] }}
+    </button>
+  </form>
+{%- endif -%}

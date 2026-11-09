@@ -4,7 +4,7 @@ from ckan.lib import datapreview
 from ckan.lib.helpers import url_for
 from ckan.lib.plugins import DefaultTranslation
 from ckanext.sofia.logic import action, auth
-from ckanext.sofia import access, datatables, geojson, home, links, orgtype, request_link, restricted, views
+from ckanext.sofia import access, datatables, geojson, home, links, notify, orgtype, request_link, restricted, subscriptions, views
 
 class SofiaPlugin(plugins.SingletonPlugin, DefaultTranslation):
     plugins.implements(plugins.ITranslation)
@@ -39,6 +39,14 @@ class SofiaPlugin(plugins.SingletonPlugin, DefaultTranslation):
         pkg_dict[access.SORT_FIELD] = access.sort_value(pkg_dict[access.FIELD])
         return orgtype.before_dataset_index(pkg_dict)
 
+    def after_dataset_create(self, context, pkg_dict):
+        notify.after_dataset_create(context, pkg_dict)
+        subscriptions.dataset_changed(context, pkg_dict, created=True)
+
+    def after_dataset_update(self, context, pkg_dict):
+        notify.after_dataset_update(context, pkg_dict)
+        subscriptions.dataset_changed(context, pkg_dict, created=False)
+
     def after_dataset_show(self, context, pkg_dict):
         return restricted.after_dataset_show(context, pkg_dict)
 
@@ -66,17 +74,21 @@ class SofiaPlugin(plugins.SingletonPlugin, DefaultTranslation):
     def get_actions(self):
         actions = action.get_actions()
         actions.update(restricted.get_actions())
+        actions.update(notify.get_actions())
+        actions.update(subscriptions.get_actions())
         return actions
 
     # IAuthFunctions
     def get_auth_functions(self):
         functions = auth.get_auth_functions()
         functions.update(restricted.get_auth_functions())
+        functions.update(subscriptions.get_auth_functions())
         return functions
 
     # IBlueprint
     def get_blueprint(self):
-        return views.get_blueprints()
+        return (views.get_blueprints()
+                + subscriptions.get_blueprints())
 
     # IConfigurer
     def update_config_schema(self, schema):
@@ -106,6 +118,7 @@ class SofiaPlugin(plugins.SingletonPlugin, DefaultTranslation):
         helpers.update(request_link.get_helpers())
         helpers.update(links.get_helpers())
         helpers.update(home.get_helpers())
+        helpers.update(subscriptions.get_helpers())
         helpers.update({
             'popular_datasets': self.popular_datasets,
             'newest_datasets': self.newest_datasets,

@@ -1,0 +1,39 @@
+{% extends "page.html" %}
+
+{% block subtitle %}{{ _('My subscriptions') }}{% endblock %}
+
+{% block breadcrumb_content %}
+  <li class="active"><a href="{{ h.url_for('sofia_subscriptions.manage') }}">{{ _('My subscriptions') }}</a></li>
+{% endblock %}
+
+{% block primary %}
+  <article class="module">
+    <div class="module-content">
+      <h1 class="page-heading">{{ _('My subscriptions') }}</h1>
+      <p>{{ _('You get an email when a dataset matching one of these is published or changed. Subscribe from the dataset search (filter by a group, organisation, tag or access level) or from a group or organisation page.') }}</p>
+      {% if subscriptions %}
+        <table class="table table-striped">
+          <thead><tr><th>{{ _('Type') }}</th><th>{{ _('Value') }}</th><th></th></tr></thead>
+          <tbody>
+            {% for sub in subscriptions %}
+              <tr>
+                <td>{{ sub.type_label }}</td>
+                <td><a href="{{ h.url_for('dataset.search', **{sub.filter_type: sub.filter_value}) }}">{{ sub.value_label }}</a></td>
+                <td class="text-end">
+                  <form method="post" action="{{ h.url_for('sofia_subscriptions.unsubscribe', id=sub.id) }}">
+                    {{ h.csrf_input() }}
+                    <button type="submit" class="btn btn-sm btn-outline-danger">{{ _('Unsubscribe') }}</button>
+                  </form>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p class="empty">{{ _('You have no subscriptions.') }}</p>
+      {% endif %}
+    </div>
+  </article>
+{% endblock %}
+
+{% block secondary %}{% endblock %}

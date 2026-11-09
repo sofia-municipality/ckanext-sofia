@@ -10,3 +10,14 @@
     </a>
   </div>
 {% endblock %}
+
+{# TS 2.2-B: the user's email subscriptions, next to the dashboard #}
+{% block header_dashboard %}
+  {{ super() }}
+  <li>
+    <a href="{{ h.url_for('sofia_subscriptions.manage') }}" title="{{ _('My subscriptions') }}">
+      <i class="fa fa-bell" aria-hidden="true"></i>
+      <span class="text">{{ _('My subscriptions') }}</span>
+    </a>
+  </li>
+{% endblock %}

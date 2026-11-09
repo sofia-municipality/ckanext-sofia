@@ -1,0 +1,7 @@
+{% ckan_extends %}
+
+{# TS 2.2-B: email subscription to this group's datasets #}
+{% block content_action %}
+  {{ super() }}
+  {% snippet 'snippets/subscribe_button.html', filter_type='groups', filter_value=group_dict.name %}
+{% endblock %}

@@ -31,4 +31,14 @@
       <i class="fa fa-question-circle"></i> {{ _('Request data') }}
     </a>
   </div>
+  {# TS 2.2-B: email subscription to the filters of this search #}
+  {% set sub_options = h.sofia_search_subscription_options() %}
+  {% if sub_options %}
+    <div class="sofia-subscriptions">
+      {% for option in sub_options %}
+        {% snippet 'snippets/subscribe_button.html', filter_type=option.filter_type, filter_value=option.filter_value, label=option.label %}
+      {% endfor %}
+      {% if c.userobj %}<a class="small" href="{{ h.url_for('sofia_subscriptions.manage') }}">{{ _('My subscriptions') }}</a>{% endif %}
+    </div>
+  {% endif %}
 {% endblock %}

@@ -286,6 +286,10 @@
 .sofia-dataset-block-list li { padding: 0.4rem 0; border-bottom: 1px solid #e2e8f0; }
 .sofia-dataset-block-list li .text-muted { margin-left: 0.5rem; }
 
+/* Email subscriptions (TS 2.2-B) */
+.sofia-subscriptions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 0 0 1rem; }
+.sofia-subscribe { margin-left: 0.25rem; }
+
 /* "И n други групи" after the group boxes on the home page */
 .sofia-more-groups .group i { display: block; height: 50px; line-height: 50px; font-size: 40px; color: #000; }
 .sofia-more-groups:hover .group-name { text-decoration: underline; }
