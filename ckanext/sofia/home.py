@@ -13,9 +13,10 @@ from ckanext.sofia import access
 
 SECTIONS_OPTION = "ckanext.sofia.home.sections"
 # Sections that exist, in the default order
-AVAILABLE_SECTIONS = ["counters", "groups", "news", "datasets", "stories", "intro"]
+AVAILABLE_SECTIONS = ["counters", "groups", "news", "calendar", "datasets", "stories", "intro"]
 # Sections that need another plugin
-SECTION_PLUGINS = {"news": "pages", "stories": "showcase"}
+# (the "calendar" template comes with ckanext-sofia-calendar)
+SECTION_PLUGINS = {"news": "pages", "calendar": "sofia_calendar", "stories": "showcase"}
 
 CACHE_SECONDS = 300
 _cache = {}
@@ -94,6 +95,7 @@ def section_labels():
         "groups": tk._("Groups"),
         "datasets": tk._("Datasets: newest, popular, recently updated"),
         "news": tk._("Blog"),
+        "calendar": tk._("Calendar"),
         "stories": tk._("Data stories"),
         "intro": tk._("Intro Text"),
     }
@@ -154,6 +156,7 @@ def build_nav_main(next_helper, *args):
 
 def get_helpers():
     return {
+        "sofia_plugin_loaded": plugins.plugin_loaded,
         "sofia_data_stories": data_stories,
         "build_nav_main": build_nav_main,
         "sofia_home_section_labels": section_labels,

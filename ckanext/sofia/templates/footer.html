@@ -9,6 +9,7 @@
       <p><a href="https://call.sofia.bg/bg/InfoRequest/Create" > Контакт с нас</a></p>
       <p><a href="{{ h.sofia_data_request_url() }}" target="_blank" rel="noopener">{{ _('Request data') }}</a></p>
       <p><a href="{{ h.url_for('sofia_metrics.metrics') }}">{{ _('Metrics') }}</a></p>
+      {% if h.sofia_plugin_loaded('sofia_calendar') %}<p><a href="{{ h.url_for('sofia_calendar.index') }}">{{ _('Calendar') }}</a></p>{% endif %}
       <p><i>Базиранo на <a href="https://ckan.org" target="_blank">ckan.org</a></i></p>
     </section>
 

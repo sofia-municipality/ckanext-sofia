@@ -1669,6 +1669,9 @@ msgstr "Съобщение"
 msgid "Category"
 msgstr "Категория"
 
+msgid "Calendar"
+msgstr "Календар"
+
 msgid "Blog"
 msgstr "Блог"
 
