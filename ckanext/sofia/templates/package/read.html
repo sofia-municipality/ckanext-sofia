@@ -1,0 +1,8 @@
+{% ckan_extends %}
+
+{# Restricted datasets say how to get the data, for everyone (TS 2.1-B).
+   With ckanext-scheming see scheming/package/read.html. #}
+{% block package_notes %}
+  {% snippet 'snippets/access_request_box.html', pkg=pkg %}
+  {{ super() }}
+{% endblock %}

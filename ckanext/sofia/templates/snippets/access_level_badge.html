@@ -1,0 +1,14 @@
+{#
+  Badge for datasets whose data is not open (TS 2.1-A).
+
+  pkg - the dataset dict
+#}
+{%- set level = h.sofia_access_level(pkg) -%}
+{%- set label = h.sofia_access_badge_label(level) -%}
+{%- if label -%}
+  <span class="badge sofia-access-badge sofia-access-{{ level }}"
+        title="{{ _('Access level') }}: {{ h.sofia_access_level_label(level) }}">
+    <i class="fa {{ 'fa-euro-sign' if level == 'paid' else 'fa-envelope' }}"></i>
+    {{ label }}
+  </span>
+{%- endif -%}

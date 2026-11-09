@@ -1272,3 +1272,30 @@ msgstr "Промяна на паролата"
 
 msgid "Request Reset"
 msgstr "Заяви нова парола"
+
+msgid "Access level"
+msgstr "Ниво на достъп"
+
+msgid "Access level: open"
+msgstr "Отворени"
+
+msgid "Access level: on request"
+msgstr "Със заявка"
+
+msgid "Access level: paid"
+msgstr "Платени"
+
+msgid "Paid data"
+msgstr "Платени данни"
+
+msgid "The data of this dataset is available on request."
+msgstr "Данните от този набор са достъпни със заявка."
+
+msgid "Request the data through Call Sofia"
+msgstr "Заявете данните през Call Sofia"
+
+msgid "How to request the data"
+msgstr "Как да заявите данните"
+
+msgid "The organisation has not said how to request its data."
+msgstr "Организацията не е посочила как се заявяват данните ѝ."

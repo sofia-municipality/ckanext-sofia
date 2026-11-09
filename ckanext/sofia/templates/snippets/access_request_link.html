@@ -1,0 +1,14 @@
+{#
+  How to request the data of a restricted dataset (TS 2.1-B).
+
+  pkg - the dataset dict
+#}
+{%- set request = h.sofia_access_request(pkg) -%}
+{%- if request -%}
+  <a class="btn btn-sm sofia-access-request sofia-access-request-{{ h.sofia_access_level(pkg) }}" href="{{ request.url }}" target="_blank" rel="noopener">
+    <i class="fa fa-envelope"></i>
+    {% if request.call_sofia %}{{ _('Request the data through Call Sofia') }}{% else %}{{ _('How to request the data') }}{% endif %}
+  </a>
+{%- else -%}
+  <span class="text-muted">{{ _('The organisation has not said how to request its data.') }}</span>
+{%- endif -%}

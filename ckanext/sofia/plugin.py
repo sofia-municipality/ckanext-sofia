@@ -4,7 +4,7 @@ from ckan.lib import datapreview
 from ckan.lib.helpers import url_for
 from ckan.lib.plugins import DefaultTranslation
 from ckanext.sofia.logic import action, auth
-from ckanext.sofia import datatables, geojson, views
+from ckanext.sofia import access, datatables, geojson, request_link, restricted, views
 
 class SofiaPlugin(plugins.SingletonPlugin, DefaultTranslation):
     plugins.implements(plugins.ITranslation)
@@ -14,14 +14,57 @@ class SofiaPlugin(plugins.SingletonPlugin, DefaultTranslation):
     plugins.implements(plugins.IAuthFunctions)
     plugins.implements(plugins.IBlueprint)
     plugins.implements(plugins.IResourceController, inherit=True)
+    plugins.implements(plugins.IFacets, inherit=True)
+    plugins.implements(plugins.IPackageController, inherit=True)
+    plugins.implements(plugins.IMiddleware, inherit=True)
+
+    # IFacets
+    def dataset_facets(self, facets_dict, package_type):
+        facets_dict[access.FIELD] = toolkit._('Access level')
+        return facets_dict
+
+    def organization_facets(self, facets_dict, organization_type, package_type):
+        return self.dataset_facets(facets_dict, package_type)
+
+    def group_facets(self, facets_dict, group_type, package_type):
+        return self.dataset_facets(facets_dict, package_type)
+
+    # IPackageController
+    def before_dataset_index(self, pkg_dict):
+        # Datasets created before the schema have no access level: index them
+        # as open, so they are counted and found with the filter
+        pkg_dict[access.FIELD] = access.access_level(pkg_dict)
+        pkg_dict[access.SORT_FIELD] = access.sort_value(pkg_dict[access.FIELD])
+        return pkg_dict
+
+    def after_dataset_show(self, context, pkg_dict):
+        return restricted.after_dataset_show(context, pkg_dict)
+
+    def before_dataset_search(self, search_params):
+        return restricted.before_dataset_search(search_params)
+
+    def after_dataset_search(self, search_results, search_params):
+        search_results = restricted.after_dataset_search(search_results, search_params)
+        return access.label_facet_items(search_results)
+
+    # IMiddleware
+    def make_middleware(self, app, config):
+        # Called for the Flask app: downloads, proxy and dumps of restricted data
+        if hasattr(app, 'before_request'):
+            app.before_request(restricted.block_restricted_routes)
+        return app
 
     # IActions
     def get_actions(self):
-        return action.get_actions()
+        actions = action.get_actions()
+        actions.update(restricted.get_actions())
+        return actions
 
     # IAuthFunctions
     def get_auth_functions(self):
-        return auth.get_auth_functions()
+        functions = auth.get_auth_functions()
+        functions.update(restricted.get_auth_functions())
+        return functions
 
     # IBlueprint
     def get_blueprint(self):
@@ -48,12 +91,14 @@ class SofiaPlugin(plugins.SingletonPlugin, DefaultTranslation):
 
     # ITemplateHelpers
     def get_helpers(self):
-        helpers = {
+        helpers = dict(access.get_helpers())
+        helpers.update(request_link.get_helpers())
+        helpers.update({
             'popular_datasets': self.popular_datasets,
             'newest_datasets': self.newest_datasets,
             'recently_updated_datasets': self.recently_updated_datasets,
             'groups': self.groups
-        }
+        })
         # A chained helper needs the helper it extends: CKAN won't start
         # when datatables_view isn't loaded (e.g. in the tests)
         if plugins.plugin_loaded('datatables_view'):

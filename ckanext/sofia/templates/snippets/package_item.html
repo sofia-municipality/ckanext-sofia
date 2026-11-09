@@ -1,0 +1,7 @@
+{% ckan_extends %}
+
+{# After the title, like on the dataset page #}
+{% block heading_title %}
+  {{ super() }}
+  {% snippet 'snippets/access_level_badge.html', pkg=package %}
+{% endblock %}

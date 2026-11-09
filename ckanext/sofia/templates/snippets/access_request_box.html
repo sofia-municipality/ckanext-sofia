@@ -1,0 +1,13 @@
+{#
+  Access level and how to request the data, at the top of restricted
+  datasets' pages (TS 2.1-B).
+
+  pkg - the dataset dict
+#}
+{%- set level = h.sofia_access_level(pkg) -%}
+{%- if level != 'open' -%}
+  <div class="sofia-access-request-box sofia-access-request-box-{{ level }}">
+    <strong>{{ _('Access level') }}: {{ h.sofia_access_level_label(level) }}</strong>
+    {% snippet 'snippets/access_request_link.html', pkg=pkg %}
+  </div>
+{%- endif -%}

@@ -1,0 +1,8 @@
+{% ckan_extends %}
+
+{% block resource_item_description %}
+  {{ super() }}
+  {% if res.sofia_data_restricted %}
+    <p class="text-muted small"><i class="fa fa-lock"></i> {{ _('The data of this dataset is available on request.') }}</p>
+  {% endif %}
+{% endblock %}

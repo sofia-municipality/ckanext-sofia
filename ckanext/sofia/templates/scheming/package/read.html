@@ -1,0 +1,7 @@
+{% ckan_extends %}
+
+{# scheming replaces package_notes: show how to request restricted data here too #}
+{% block package_notes %}
+  {% snippet 'snippets/access_request_box.html', pkg=pkg %}
+  {{ super() }}
+{% endblock %}

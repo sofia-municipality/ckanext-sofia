@@ -2,3 +2,12 @@
 
 {# No data dictionary ("Речник на данните") under the resource's views #}
 {% block resource_data_dictionary %}{% endblock %}
+
+{# Restricted data (TS 2.1-B): no URL, say how to get the data instead #}
+{% block resource_read_url %}
+  {% if res.sofia_data_restricted %}
+    {% snippet 'snippets/restricted_data_notice.html', pkg=package %}
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}
