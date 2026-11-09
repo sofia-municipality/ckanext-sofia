@@ -1300,6 +1300,9 @@ msgstr "Как да заявите данните"
 msgid "The organisation has not said how to request its data."
 msgstr "Организацията не е посочила как се заявяват данните ѝ."
 
+msgid "Only system administrators can do this."
+msgstr "Само системните администратори могат да направят това."
+
 msgid "Can't find the data you need?"
 msgstr "Не намирате нужните данни?"
 
@@ -1422,6 +1425,105 @@ msgstr "Отписване"
 
 msgid "You have no subscriptions."
 msgstr "Нямате абонаменти."
+
+msgid "Reports"
+msgstr "Справки"
+
+msgid "New in 30 days"
+msgstr "Нови за 30 дни"
+
+msgid "Dataset"
+msgstr "Набор от данни"
+
+msgid "Update frequency"
+msgstr "Честота на актуализация"
+
+msgid "Days overdue"
+msgstr "Дни закъснение"
+
+msgid "Resource"
+msgstr "Ресурс"
+
+msgid "Tool"
+msgstr "Инструмент"
+
+msgid "State"
+msgstr "Състояние"
+
+msgid "Error"
+msgstr "Грешка"
+
+msgid "Time"
+msgstr "Време"
+
+msgid "Change"
+msgstr "Промяна"
+
+msgid "User"
+msgstr "Потребител"
+
+msgid "Name"
+msgstr "Име"
+
+msgid "Views or downloads in 30 days"
+msgstr "Прегледи или изтегляния за 30 дни"
+
+msgid "Publishing"
+msgstr "Публикуване"
+
+msgid "Overdue updates"
+msgstr "Просрочени актуализации"
+
+msgid "Integrations"
+msgstr "Интеграции"
+
+msgid "Recent changes"
+msgstr "Последни промени"
+
+msgid "Usage"
+msgstr "Използване"
+
+msgid "Datasets per organisation, by access level, and new ones in the last 30 days."
+msgstr "Набори по организации, по ниво на достъп, и новите от последните 30 дни."
+
+msgid "Datasets not updated as often as their update frequency says."
+msgstr "Набори, които не се актуализират толкова често, колкото е посочено в честотата им на актуализация."
+
+msgid "Files that failed to load into the DataStore, or wait for over an hour."
+msgstr "Файлове, които не са заредени в DataStore или чакат повече от час."
+
+msgid "The 50 latest dataset changes and who made them."
+msgstr "Последните 50 промени в наборите и кой ги е направил."
+
+msgid "Most viewed datasets and most downloaded resources in the last 30 days. Searches on the site are not recorded: that needs a web analytics tool."
+msgstr "Най-разглежданите набори и най-изтеглените ресурси за последните 30 дни. Търсенията в сайта не се записват: за тях е нужен инструмент за уеб анализ."
+
+msgid "Download CSV"
+msgstr "Изтегляне на CSV"
+
+msgid "Rows: {num}"
+msgstr "Редове: {num}"
+
+msgid "Report not found"
+msgstr "Справката не е намерена"
+
+msgid "Nothing to report."
+msgstr "Няма данни за тази справка."
+
+msgid "Metrics"
+msgstr "Показатели"
+
+msgid "Organisations with the most datasets"
+msgstr "Организации с най-много набори"
+
+msgid "Most viewed in the last {days} days"
+msgstr "Най-разглеждани за последните {days} дни"
+
+msgid "No views recorded yet."
+msgstr "Все още няма записани прегледи."
+
+msgid "Public datasets only. Updated every 5 minutes."
+msgstr "Само публичните набори. Обновява се на всеки 5 минути."
 
 #, python-brace-format
 msgid "{number} more group"

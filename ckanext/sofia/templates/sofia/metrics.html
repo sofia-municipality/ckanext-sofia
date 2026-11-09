@@ -1,0 +1,48 @@
+{% extends "page.html" %}
+
+{% block subtitle %}{{ _('Metrics') }}{% endblock %}
+
+{% block breadcrumb_content %}
+  <li class="active"><a href="{{ h.url_for('sofia_metrics.metrics') }}">{{ _('Metrics') }}</a></li>
+{% endblock %}
+
+{% block primary %}
+  <article class="module sofia-metrics">
+    <div class="module-content">
+      <h1 class="page-heading">{{ _('Metrics') }}</h1>
+
+      {% include 'home/sections/counters.html' %}
+
+      <div class="row mt-4">
+        <section class="col-md-6">
+          <h2>{{ _('Organisations with the most datasets') }}</h2>
+          <table class="table table-sm">
+            {% for org in metrics.organizations %}
+              <tr><td><a href="{{ h.url_for('organization.read', id=org.name) }}">{{ org.title }}</a></td><td class="text-end">{{ org.count }}</td></tr>
+            {% endfor %}
+          </table>
+        </section>
+        <section class="col-md-6">
+          <h2>{{ _('Most viewed in the last {days} days').format(days=days) }}</h2>
+          {% if metrics.most_viewed %}
+            <table class="table table-sm">
+              {% for pkg in metrics.most_viewed %}
+                <tr><td><a href="{{ h.url_for('dataset.read', id=pkg.name) }}">{{ pkg.title }}</a></td><td class="text-end">{{ pkg.views }}</td></tr>
+              {% endfor %}
+            </table>
+          {% else %}
+            <p class="empty">{{ _('No views recorded yet.') }}</p>
+          {% endif %}
+        </section>
+      </div>
+
+      <section class="mt-4">
+        <h2>{{ _('Newest datasets') }}</h2>
+        {% snippet 'home/snippets/dataset_block.html', datasets=metrics.newest, date_field='metadata_created' %}
+      </section>
+      <p class="text-muted small mt-3">{{ _('Public datasets only. Updated every 5 minutes.') }}</p>
+    </div>
+  </article>
+{% endblock %}
+
+{% block secondary %}{% endblock %}

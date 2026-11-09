@@ -1,0 +1,7 @@
+{% ckan_extends %}
+
+{# TS 2.2-B: administrative reports #}
+{% block content_primary_nav %}
+  {{ super() }}
+  {{ h.build_nav_icon('sofia_reports.index', _('Reports'), icon='chart-bar') }}
+{% endblock %}

@@ -4,7 +4,7 @@ from ckan.lib import datapreview
 from ckan.lib.helpers import url_for
 from ckan.lib.plugins import DefaultTranslation
 from ckanext.sofia.logic import action, auth
-from ckanext.sofia import access, datatables, geojson, home, links, notify, orgtype, request_link, restricted, subscriptions, views
+from ckanext.sofia import access, datatables, geojson, home, links, metrics, notify, orgtype, reports, request_link, restricted, subscriptions, views
 
 class SofiaPlugin(plugins.SingletonPlugin, DefaultTranslation):
     plugins.implements(plugins.ITranslation)
@@ -88,7 +88,8 @@ class SofiaPlugin(plugins.SingletonPlugin, DefaultTranslation):
     # IBlueprint
     def get_blueprint(self):
         return (views.get_blueprints()
-                + subscriptions.get_blueprints())
+                + subscriptions.get_blueprints() + reports.get_blueprints()
+                + metrics.get_blueprints())
 
     # IConfigurer
     def update_config_schema(self, schema):
