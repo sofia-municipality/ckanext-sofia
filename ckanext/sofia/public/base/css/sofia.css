@@ -65,6 +65,22 @@
                0px 18px 23px rgba(0,0,0,0.1);
       }
     }
+    /* A light dark band across the whole width, under the title and what
+       follows it to the bottom of the photo: they stay readable */
+    .hero-banner { overflow: hidden; }
+    .hero-content .subtitle h2 { margin: 0; }
+    .hero-content .subtitle { position: relative; z-index: 0; }
+    .hero-content .subtitle::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: calc(50% - 50vw);
+      right: calc(50% - 50vw);
+      z-index: -1;
+      /* fades out towards the top */
+      background: linear-gradient(to bottom, rgba(15, 23, 42, 0) 0%, rgba(15, 23, 42, 0.55) 40%, rgba(15, 23, 42, 0.72) 100%);
+    }
     .org-logo {
       max-height: 100px;
       -webkit-filter: drop-shadow(5px 5px 5px #fff);
@@ -99,6 +115,86 @@
     .media-grid, .module-grid {
       background-color: white!important;
     }
+
+/* Search forms (datasets, organisations, groups): less space under the
+   number of results, so the results start higher */
+.main .search-form { padding-bottom: 0.5rem; margin-bottom: 0.75rem; }
+.main .search-form h1, .main .search-form h2 { margin-bottom: 0.5rem; }
+
+/* Organisation and group lists: an even grid of cards instead of CKAN's
+   masonry (absolute positions, a patterned background, words cut in two) */
+.media-grid {
+  display: grid !important;
+  /* under the floated sort box, not narrowed beside it */
+  clear: both;
+  /* organisations three in a row, groups four */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  height: auto !important;
+  padding: 1rem !important;
+  margin: 0 !important;
+  background: #f1f5f9 !important;
+  border-radius: 8px;
+}
+.media-grid .media-item {
+  position: relative !important;
+  left: auto !important;
+  top: auto !important;
+  width: auto !important;
+  margin: 0 !important;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  transition: box-shadow 0.15s;
+}
+.media-grid:has(a[href^="/group/"]) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 991px) {
+  .media-grid:has(a[href^="/group/"]) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  .media-grid, .media-grid:has(a[href^="/group/"]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 420px) {
+  .media-grid, .media-grid:has(a[href^="/group/"]) { grid-template-columns: 1fr; }
+}
+/* CKAN's clearfix would be an empty card in the grid */
+.main .media-grid::after { display: none; }
+.media-grid .media-item:hover { box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12); }
+.media-grid .media-image {
+  width: 100%;
+  height: 96px;
+  object-fit: contain;
+  margin-bottom: 0.75rem;
+}
+.media-grid .media-heading {
+  font-size: 1rem;
+  line-height: 1.3;
+  margin: 0 0 0.4rem;
+  word-break: normal;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.media-grid .media-description {
+  font-size: 0.85rem;
+  color: #64748b;
+  margin: 0 0 0.75rem;
+  word-break: normal;
+  overflow-wrap: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.media-grid .media-item .count { display: block; font-size: 0.8rem; color: #334155; }
+.media-grid .media-item br { display: none; }
+.media-grid .media-item .count:first-of-type { margin-top: auto; }
     
  
 .masthead {
