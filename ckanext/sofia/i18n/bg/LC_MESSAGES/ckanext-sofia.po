@@ -1333,6 +1333,18 @@ msgstr "Раздели на началната страница"
 msgid "Names separated by spaces, in the order to show them; leave a name out to hide its section. Available:"
 msgstr "Имена, разделени с интервал, в реда на показване; пропуснете име, за да скриете раздела. Налични:"
 
+msgid "Public organisation"
+msgstr "Публична"
+
+msgid "Private organisation"
+msgstr "Частна"
+
+msgid "Individual"
+msgstr "Физическо лице"
+
+msgid "Organisation type"
+msgstr "Тип организация"
+
 #, python-brace-format
 msgid "{number} more group"
 msgid_plural "{number} more groups"
