@@ -6,6 +6,8 @@ from ckan.lib.plugins import DefaultTranslation
 from ckanext.sofia.logic import action, auth
 from ckanext.sofia import access, datatables, geojson, home, links, metrics, notify, orgtype, reports, request_link, restricted, subscriptions, views
 
+# Declares the ckanext.sofia.* options (config_declaration.yaml)
+@toolkit.blanket.config_declarations
 class SofiaPlugin(plugins.SingletonPlugin, DefaultTranslation):
     plugins.implements(plugins.ITranslation)
     plugins.implements(plugins.IConfigurer)

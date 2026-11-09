@@ -1,0 +1,28 @@
+version: 1
+groups:
+  - annotation: ckanext-sofia
+    options:
+      - key: ckanext.sofia.call_sofia_url
+        default: https://call.sofia.bg/bg/InfoRequest/Create
+        description: >-
+          Call Sofia contact centre form: "Как да заявите" for municipal
+          organisations, and the default of the two options below.
+      - key: ckanext.sofia.data_request_url
+        description: Where "Заявете данни" (request missing data) leads. Default the Call Sofia URL.
+      - key: ckanext.sofia.report_issue_url
+        description: Where "Сигнализирайте за проблем" leads. Default the Call Sofia URL.
+      - key: ckanext.sofia.report_issue_url_param
+        description: >-
+          Query parameter of the report form that takes the address of the
+          dataset or resource page; not passed when empty.
+      - key: ckanext.sofia.notify_admins
+        type: bool
+        default: true
+        description: Email the administrators about new and changed datasets and new users.
+      - key: ckanext.sofia.notify_admins.emails
+        type: list
+        description: Addresses to notify instead of the sysadmins' own.
+      - key: ckanext.sofia.home.sections
+        description: >-
+          Home page sections in order, separated by spaces; editable in
+          /ckan-admin/config. Default: all available sections.
