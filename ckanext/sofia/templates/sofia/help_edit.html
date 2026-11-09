@@ -1,0 +1,143 @@
+{% extends "page.html" %}
+
+{#
+  Editing the help page (sysadmins): topics with questions and answers;
+  add, remove, reorder and edit them. The editor sends the whole content as
+  JSON (help_page.edit checks it).
+
+  sections - the current content
+  customised - whether it was edited before (or is still the default)
+#}
+
+{% block subtitle %}{{ _('Edit the help page') }}{% endblock %}
+
+{% block breadcrumb_content %}
+  <li><a href="{{ h.url_for('sofia_help.index') }}">{{ _('Help') }}</a></li>
+  <li class="active"><a href="{{ h.url_for('sofia_help.edit') }}">{{ _('Edit') }}</a></li>
+{% endblock %}
+
+{% block primary %}
+  <article class="module sofia-help-edit">
+    <div class="module-content">
+      <h1 class="page-heading">{{ _('Edit the help page') }}</h1>
+      <p class="text-muted">{{ _('Answers are written in Markdown: **bold**, [link](/dataset/), lists starting with "- ". The anchor of a question (e.g. request-data, where "Request data" leads) is kept when it is edited.') }}</p>
+
+      <form method="post" id="sofia-help-form">
+        {{ h.csrf_input() }}
+        <input type="hidden" name="content" id="sofia-help-content">
+        <div id="sofia-help-sections"></div>
+        <p><button type="button" class="btn btn-outline-primary" data-action="add-section">
+          <i class="fa fa-plus"></i> {{ _('Add a topic') }}</button></p>
+        <div class="form-actions">
+          <a class="btn btn-default" href="{{ h.url_for('sofia_help.index') }}">{{ _('Cancel') }}</a>
+          {% if customised %}
+            <button type="submit" name="reset" value="1" class="btn btn-danger" formnovalidate
+                    data-confirm="{{ _('Discard the edits and show the default content again?') }}">{{ _('Restore the default content') }}</button>
+          {% endif %}
+          <button type="submit" class="btn btn-primary">{{ _('Save') }}</button>
+        </div>
+      </form>
+    </div>
+  </article>
+
+  <template id="sofia-help-section-template">
+    <section class="sofia-help-section card">
+      <div class="card-header d-flex gap-2 align-items-center">
+        <input type="text" class="form-control fw-bold" data-field="title" placeholder="{{ _('Topic') }}" maxlength="200" required>
+        <button type="button" class="btn btn-sm btn-light" data-action="up" title="{{ _('Move up') }}"><i class="fa fa-arrow-up"></i></button>
+        <button type="button" class="btn btn-sm btn-light" data-action="down" title="{{ _('Move down') }}"><i class="fa fa-arrow-down"></i></button>
+        <button type="button" class="btn btn-sm btn-outline-danger" data-action="remove" title="{{ _('Remove the topic and its questions') }}"><i class="fa fa-trash"></i></button>
+      </div>
+      <div class="card-body">
+        <div class="sofia-help-items"></div>
+        <button type="button" class="btn btn-sm btn-outline-primary" data-action="add-item"><i class="fa fa-plus"></i> {{ _('Add a question') }}</button>
+      </div>
+    </section>
+  </template>
+
+  <template id="sofia-help-item-template">
+    <div class="sofia-help-item">
+      <div class="d-flex gap-2 align-items-center mb-1">
+        <input type="text" class="form-control" data-field="question" placeholder="{{ _('Question') }}" maxlength="500" required>
+        <button type="button" class="btn btn-sm btn-light" data-action="up" title="{{ _('Move up') }}"><i class="fa fa-arrow-up"></i></button>
+        <button type="button" class="btn btn-sm btn-light" data-action="down" title="{{ _('Move down') }}"><i class="fa fa-arrow-down"></i></button>
+        <button type="button" class="btn btn-sm btn-outline-danger" data-action="remove" title="{{ _('Remove the question') }}"><i class="fa fa-trash"></i></button>
+      </div>
+      <textarea class="form-control" data-field="answer" rows="5" placeholder="{{ _('Answer (Markdown)') }}"></textarea>
+      <div class="form-text" data-anchor></div>
+    </div>
+  </template>
+
+  <script type="application/json" id="sofia-help-data">{{ sections|tojson }}</script>
+  <script>
+    (function () {
+      var form = document.getElementById("sofia-help-form");
+      var list = document.getElementById("sofia-help-sections");
+      var sectionTpl = document.getElementById("sofia-help-section-template");
+      var itemTpl = document.getElementById("sofia-help-item-template");
+      var anchorText = {{ _('Address: /help#{}')|tojson }};
+
+      function addItem(container, item) {
+        var el = itemTpl.content.firstElementChild.cloneNode(true);
+        el.dataset.id = item.id || "";
+        el.querySelector("[data-field=question]").value = item.question || "";
+        el.querySelector("[data-field=answer]").value = item.answer || "";
+        if (item.id) { el.querySelector("[data-anchor]").textContent = anchorText.replace("{}", item.id); }
+        container.appendChild(el);
+        return el;
+      }
+
+      function addSection(section) {
+        var el = sectionTpl.content.firstElementChild.cloneNode(true);
+        el.dataset.id = section.id || "";
+        el.querySelector("[data-field=title]").value = section.title || "";
+        var items = el.querySelector(".sofia-help-items");
+        (section.items || []).forEach(function (item) { addItem(items, item); });
+        list.appendChild(el);
+        return el;
+      }
+
+      JSON.parse(document.getElementById("sofia-help-data").textContent).forEach(addSection);
+
+      form.addEventListener("click", function (event) {
+        var button = event.target.closest("[data-action]");
+        if (!button) { return; }
+        var action = button.dataset.action;
+        var row = button.closest(".sofia-help-item") || button.closest(".sofia-help-section");
+        if (action === "add-section") {
+          addSection({ items: [{}] }).querySelector("[data-field=title]").focus();
+        } else if (action === "add-item") {
+          addItem(button.closest(".sofia-help-section").querySelector(".sofia-help-items"), {})
+            .querySelector("[data-field=question]").focus();
+        } else if (action === "remove") {
+          row.remove();
+        } else if (action === "up" && row.previousElementSibling) {
+          row.parentNode.insertBefore(row, row.previousElementSibling);
+        } else if (action === "down" && row.nextElementSibling) {
+          row.parentNode.insertBefore(row.nextElementSibling, row);
+        }
+      });
+
+      form.addEventListener("submit", function (event) {
+        var reset = event.submitter && event.submitter.name === "reset";
+        if (reset && !window.confirm(event.submitter.dataset.confirm)) { event.preventDefault(); return; }
+        var content = [].map.call(list.querySelectorAll(".sofia-help-section"), function (section) {
+          return {
+            id: section.dataset.id,
+            title: section.querySelector("[data-field=title]").value,
+            items: [].map.call(section.querySelectorAll(".sofia-help-item"), function (item) {
+              return {
+                id: item.dataset.id,
+                question: item.querySelector("[data-field=question]").value,
+                answer: item.querySelector("[data-field=answer]").value
+              };
+            })
+          };
+        });
+        document.getElementById("sofia-help-content").value = JSON.stringify(content);
+      });
+    })();
+  </script>
+{% endblock %}
+
+{% block secondary %}{% endblock %}

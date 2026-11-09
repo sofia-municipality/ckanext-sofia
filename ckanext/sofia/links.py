@@ -1,8 +1,8 @@
 """Links from the portal to Call Sofia (TS 2.2-B).
 
-Requests for missing data and reports of problems with a dataset go to the
-Call Sofia contact centre; no separate data request module
-(ckanext-datarequests) is needed.
+Reports of problems with a dataset go to the Call Sofia contact centre,
+requests for missing data to the help page (help_page.py); no separate data
+request module (ckanext-datarequests) is needed.
 """
 from urllib.parse import urlencode
 
@@ -18,8 +18,9 @@ REPORT_ISSUE_PARAM_OPTION = "ckanext.sofia.report_issue_url_param"
 
 
 def data_request_url():
-    """Where to ask for a dataset that the portal does not have."""
-    return tk.config.get(DATA_REQUEST_URL_OPTION) or request_link.call_sofia_url()
+    """Where to ask for a dataset that the portal does not have: the help
+    page's section about data requests, unless configured otherwise."""
+    return tk.config.get(DATA_REQUEST_URL_OPTION) or tk.url_for("sofia_help.index", _anchor="request-data")
 
 
 def report_issue_url(page_url=None):

@@ -311,3 +311,20 @@
 .js .sofia-home-block .tab-content { display: block; }
 .sofia-dataset-tabs .nav-link { font-size: 1.1rem; font-weight: 600; color: #475569; }
 .sofia-dataset-tabs .nav-link.active { color: #1e293b; }
+
+/* Help page, /help */
+.sofia-help h2 { font-size: 1.35rem; margin: 2rem 0 0.75rem; scroll-margin-top: 1rem; }
+.sofia-help .accordion-item { scroll-margin-top: 1rem; }
+.sofia-help .accordion-button { font-weight: 600; }
+.sofia-help .accordion-button:not(.collapsed) { background: #eef2ff; color: #2a3e96; }
+.sofia-help-topics { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0 0.5rem; }
+.sofia-help-topics a {
+  padding: 0.3rem 0.75rem; border: 1px solid #c7d2fe; border-radius: 999px;
+  color: #2a3e96; background: #fff; font-size: 0.9rem; text-decoration: none;
+}
+.sofia-help-topics a:hover { background: #eef2ff; }
+.sofia-help-contact { margin-top: 2rem; }
+.sofia-help-edit .sofia-help-section { margin-bottom: 1.25rem; }
+.sofia-help-edit .sofia-help-item { padding: 0.75rem 0; border-bottom: 1px solid #e2e8f0; }
+.sofia-help-edit .sofia-help-item:last-child { border-bottom: 0; margin-bottom: 0.5rem; }
+.sofia-help-edit textarea { font-family: inherit; }

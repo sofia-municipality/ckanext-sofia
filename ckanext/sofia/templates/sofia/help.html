@@ -1,0 +1,77 @@
+{% extends "page.html" %}
+
+{#
+  Help page, /help: questions and answers in accordions, by topic.
+
+  sections - [{id, title, items: [{id, question, answer (Markdown)}]}]
+
+  Sysadmins edit the content at /help/edit. An item opens by itself when
+  the address points to it (/help#request-data).
+#}
+
+{% block subtitle %}{{ _('Help') }}{% endblock %}
+
+{% block breadcrumb_content %}
+  <li class="active"><a href="{{ h.url_for('sofia_help.index') }}">{{ _('Help') }}</a></li>
+{% endblock %}
+
+{% block primary %}
+  <article class="module sofia-help">
+    <div class="module-content">
+      {% if current_user.is_authenticated and current_user.sysadmin %}
+        {# Like "Управление" on a dataset page #}
+        <div class="content_action float-end">
+          <a class="btn btn-default" href="{{ h.url_for('sofia_help.edit') }}"><i class="fa fa-wrench"></i> {{ _('Manage') }}</a>
+        </div>
+      {% endif %}
+      <h1 class="page-heading">{{ _('Help') }}</h1>
+
+      {% if sections|length > 1 %}
+        <nav class="sofia-help-topics">
+          {% for section in sections %}<a href="#{{ section.id }}">{{ section.title }}</a>{% endfor %}
+        </nav>
+      {% endif %}
+
+      {% for section in sections %}
+        <h2 id="{{ section.id }}">{{ section.title }}</h2>
+        <div class="accordion">
+          {% for item in section['items'] %}
+            <div class="accordion-item" id="{{ item.id }}">
+              <h3 class="accordion-header" id="{{ item.id }}-heading">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#{{ item.id }}-body" aria-expanded="false" aria-controls="{{ item.id }}-body">
+                  {{ item.question }}
+                </button>
+              </h3>
+              <div id="{{ item.id }}-body" class="accordion-collapse collapse" aria-labelledby="{{ item.id }}-heading">
+                <div class="accordion-body">{{ h.render_markdown(item.answer) }}</div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% endfor %}
+
+      <p class="sofia-help-contact">Не намирате отговор? Пишете ни чрез
+        <a href="https://call.sofia.bg/bg/InfoRequest/Create" target="_blank" rel="noopener">Call Sofia</a>.</p>
+    </div>
+  </article>
+
+  <script>
+    (function () {
+      // Open the item the address points to, e.g. /help#request-data
+      // (Bootstrap is loaded at the end of the page)
+      function openFromHash() {
+        var item = location.hash && document.getElementById(location.hash.slice(1));
+        var body = item && item.querySelector(".accordion-collapse");
+        if (body && window.bootstrap) {
+          bootstrap.Collapse.getOrCreateInstance(body, { toggle: false }).show();
+          item.scrollIntoView();
+        }
+      }
+      if (window.bootstrap) { openFromHash(); } else { document.addEventListener("DOMContentLoaded", openFromHash); }
+      window.addEventListener("hashchange", openFromHash);
+    })();
+  </script>
+{% endblock %}
+
+{% block secondary %}{% endblock %}

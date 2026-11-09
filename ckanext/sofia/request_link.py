@@ -2,7 +2,8 @@
 
 Data of Sofia Municipality and its structures is requested through the Call
 Sofia contact centre. Other organisations give a public page of their own
-that explains how to get their data (organisation field access_request_url).
+that explains how to get their data (organisation field access_request_url);
+without one, the help page does.
 """
 import ckan.plugins.toolkit as tk
 
@@ -44,8 +45,9 @@ def is_municipal(org):
 def access_request(pkg_dict):
     """Where to request the data of a dataset.
 
-    Returns {"url": ..., "call_sofia": bool} or None when the organisation
-    has not given a page.
+    Returns {"url": ..., "call_sofia": bool}, or None for a dataset without
+    an organisation; organisations without a page of their own lead to the
+    help page.
     """
     org = _organization(pkg_dict)
     if not org:
@@ -55,7 +57,8 @@ def access_request(pkg_dict):
     url = _org_value(org, "access_request_url")
     if url:
         return {"url": url, "call_sofia": False}
-    return None
+    # No page of its own: the help page explains how to get such data
+    return {"url": tk.url_for("sofia_help.index", _anchor="get-restricted"), "call_sofia": False}
 
 
 def get_helpers():

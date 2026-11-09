@@ -9,7 +9,7 @@ try:
     from ckanext.pages.interfaces import IPagesSchema
 except ImportError:  # ckanext-pages is not installed
     IPagesSchema = None
-from ckanext.sofia import access, datatables, geojson, home, links, metrics, news, notify, orgtype, reports, request_link, restricted, subscriptions, views
+from ckanext.sofia import access, datatables, geojson, help_page, home, links, metrics, news, notify, orgtype, reports, request_link, restricted, subscriptions, views
 
 # Declares the ckanext.sofia.* options (config_declaration.yaml)
 @toolkit.blanket.config_declarations
@@ -102,7 +102,7 @@ class SofiaPlugin(plugins.SingletonPlugin, DefaultTranslation):
     def get_blueprint(self):
         return (views.get_blueprints()
                 + subscriptions.get_blueprints() + reports.get_blueprints()
-                + metrics.get_blueprints())
+                + metrics.get_blueprints() + help_page.get_blueprints())
 
     # IConfigurer
     def update_config_schema(self, schema):

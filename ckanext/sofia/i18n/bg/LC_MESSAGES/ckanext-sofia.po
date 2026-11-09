@@ -2476,6 +2476,68 @@ msgstr "Абонирай се за организацията „{}“"
 msgid "Unsubscribe from the organisation “{}”"
 msgstr "Отпиши се от организацията „{}“"
 
+msgid "Help"
+msgstr "Помощ"
+
+msgid "Edit the help page"
+msgstr "Редактиране на помощта"
+
+msgid "Answers are written in Markdown: **bold**, [link](/dataset/), lists starting with \"- \". The anchor of a question (e.g. request-data, where \"Request data\" leads) is kept when it is edited."
+msgstr "Отговорите се пишат в Markdown: **удебелен текст**, [връзка](/dataset/), списъци с „- “ в началото на реда. Адресът на въпроса (напр. request-data, където води „Заявете данни“) се запазва и след редакция."
+
+msgid "Add a topic"
+msgstr "Добави раздел"
+
+msgid "Add a question"
+msgstr "Добави въпрос"
+
+msgid "Discard the edits and show the default content again?"
+msgstr "Да се откажат ли редакциите и да се покаже отново съдържанието по подразбиране?"
+
+msgid "Restore the default content"
+msgstr "Върни съдържанието по подразбиране"
+
+msgid "Topic"
+msgstr "Раздел"
+
+msgid "Move up"
+msgstr "Нагоре"
+
+msgid "Move down"
+msgstr "Надолу"
+
+msgid "Remove the topic and its questions"
+msgstr "Премахни раздела и въпросите в него"
+
+msgid "Remove the question"
+msgstr "Премахни въпроса"
+
+msgid "Question"
+msgstr "Въпрос"
+
+msgid "Answer (Markdown)"
+msgstr "Отговор (Markdown)"
+
+#, python-brace-format
+msgid "Address: /help#{}"
+msgstr "Адрес: /help#{}"
+
+msgid "The help content is not a list of sections."
+msgstr "Съдържанието на помощта не е списък от раздели."
+
+msgid "Other questions"
+msgstr "Други въпроси"
+
+msgid "The help page shows the default content again."
+msgstr "Помощта показва отново съдържанието по подразбиране."
+
+#, python-brace-format
+msgid "The help page was not saved: {}"
+msgstr "Помощта не е запазена: {}"
+
+msgid "The help page is saved."
+msgstr "Помощта е запазена."
+
 msgid "datasets"
 msgstr "набора от данни"
 

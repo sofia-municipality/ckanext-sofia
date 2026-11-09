@@ -8,7 +8,9 @@ groups:
           Call Sofia contact centre form: "Как да заявите" for municipal
           organisations, and the default of the two options below.
       - key: ckanext.sofia.data_request_url
-        description: Where "Заявете данни" (request missing data) leads. Default the Call Sofia URL.
+        description: >-
+          Where "Заявете данни" (request missing data) leads. Default the
+          section about data requests of the help page, /help#request-data.
       - key: ckanext.sofia.report_issue_url
         description: Where "Сигнализирайте за проблем" leads. Default the Call Sofia URL.
       - key: ckanext.sofia.report_issue_url_param
