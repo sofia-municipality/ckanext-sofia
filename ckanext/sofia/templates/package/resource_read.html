@@ -11,3 +11,11 @@
     {{ super() }}
   {% endif %}
 {% endblock %}
+
+{# TS 2.2-B: report a problem with the resource #}
+{% block resource_actions_inner %}
+  {{ super() }}
+  <li class="sofia-report-issue-action">
+    {% snippet 'snippets/report_issue_link.html', page_url=h.url_for(pkg.type ~ '_resource.read', id=pkg.name, resource_id=res.id, _external=True) %}
+  </li>
+{% endblock %}

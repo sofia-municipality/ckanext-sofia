@@ -1,0 +1,8 @@
+{#
+  "Сигнализирайте за проблем" link to Call Sofia (TS 2.2-B).
+
+  page_url - the address of the page the report is about
+#}
+<a class="sofia-report-issue" href="{{ h.sofia_report_issue_url(page_url) }}" target="_blank" rel="noopener">
+  <i class="fa fa-flag"></i> {{ _('Report a problem') }}
+</a>

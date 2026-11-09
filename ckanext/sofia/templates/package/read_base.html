@@ -1,0 +1,11 @@
+{% ckan_extends %}
+
+{# TS 2.2-B: report a problem with the dataset #}
+{% block secondary_content %}
+  {{ super() }}
+  <section class="module module-narrow sofia-report-issue-module">
+    <div class="module-content">
+      {% snippet 'snippets/report_issue_link.html', page_url=h.url_for(pkg.type ~ '.read', id=pkg.name, _external=True) %}
+    </div>
+  </section>
+{% endblock %}

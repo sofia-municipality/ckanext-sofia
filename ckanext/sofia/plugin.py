@@ -4,7 +4,7 @@ from ckan.lib import datapreview
 from ckan.lib.helpers import url_for
 from ckan.lib.plugins import DefaultTranslation
 from ckanext.sofia.logic import action, auth
-from ckanext.sofia import access, datatables, geojson, request_link, restricted, views
+from ckanext.sofia import access, datatables, geojson, links, request_link, restricted, views
 
 class SofiaPlugin(plugins.SingletonPlugin, DefaultTranslation):
     plugins.implements(plugins.ITranslation)
@@ -93,6 +93,7 @@ class SofiaPlugin(plugins.SingletonPlugin, DefaultTranslation):
     def get_helpers(self):
         helpers = dict(access.get_helpers())
         helpers.update(request_link.get_helpers())
+        helpers.update(links.get_helpers())
         helpers.update({
             'popular_datasets': self.popular_datasets,
             'newest_datasets': self.newest_datasets,

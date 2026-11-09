@@ -1299,3 +1299,12 @@ msgstr "Как да заявите данните"
 
 msgid "The organisation has not said how to request its data."
 msgstr "Организацията не е посочила как се заявяват данните ѝ."
+
+msgid "Can't find the data you need?"
+msgstr "Не намирате нужните данни?"
+
+msgid "Request data"
+msgstr "Заявете данни"
+
+msgid "Report a problem"
+msgstr "Сигнализирайте за проблем"

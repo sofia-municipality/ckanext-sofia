@@ -21,3 +21,14 @@
   %}
   {% snippet 'snippets/search_form.html', form_id='dataset-search-form', type=dataset_type, query=q, sorting=sorting, sorting_selected=sort_by_selected, count=page.item_count, placeholder=h.humanize_entity_type('package', dataset_type, 'search placeholder') or _('Search datasets...'), facets=facets, show_empty=request.args, error=query_error, fields=fields %}
 {% endblock %}
+
+{# TS 2.2-B: ask for data the portal does not have #}
+{% block page_primary_action %}
+  {{ super() }}
+  <div class="sofia-data-request">
+    {{ _("Can't find the data you need?") }}
+    <a class="btn btn-sm btn-outline-primary" href="{{ h.sofia_data_request_url() }}" target="_blank" rel="noopener">
+      <i class="fa fa-question-circle"></i> {{ _('Request data') }}
+    </a>
+  </div>
+{% endblock %}
