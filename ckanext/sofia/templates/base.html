@@ -5,11 +5,30 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:ital,wght@0,1..1000;1,1..1000&display=swap"
       rel="stylesheet">
+    {# Turbo: pinned version; no cached preview of a revisited page, which was
+       drawn first and then replaced by the fresh page (a visible flash) #}
+    <meta name="turbo-cache-control" content="no-preview">
     <script type="module">
-      import * as Turbo from "https://cdn.jsdelivr.net/npm/@hotwired/turbo@latest/dist/turbo.es2017-esm.min.js";
+      import * as Turbo from "https://cdn.jsdelivr.net/npm/@hotwired/turbo@8.0.23/dist/turbo.es2017-esm.min.js";
         Turbo.config.forms.mode = "off";
     </script>
-    
+    {# Turbo runs the scripts at the end of each new page again; Bootstrap would
+       then handle every click twice, and a dropdown such as "Разучаване"
+       opens and closes at once. Its script is loaded once. #}
+    <script>
+      document.addEventListener("turbo:before-render", function (event) {
+        var loaded = {};
+        document.querySelectorAll("script[src*='bootstrap']").forEach(function (s) { loaded[s.src] = true; });
+        event.detail.newBody.querySelectorAll("script[src]").forEach(function (s) {
+          if (loaded[s.src]) { s.remove(); }
+        });
+      });
+    </script>
+    {# Turbo replaces <body> on each visit: stylesheets CKAN adds there
+       (FontAwesome, select2) were removed and loaded again, so the icons
+       disappeared for a moment and the page jumped. Load them in <head>. #}
+    {% asset 'vendor/fontawesome' %}
+    {% asset 'vendor/select2-css' %}
     {{ super() }}
   {% endblock %}
 
