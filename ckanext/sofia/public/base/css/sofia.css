@@ -290,6 +290,11 @@
 .sofia-subscriptions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 0 0 1rem; }
 .sofia-subscribe { margin-left: 0.25rem; }
 
+/* Data stories on the home page (TS 2.2-A) */
+.sofia-story { display: block; color: inherit; text-decoration: none; margin-bottom: 1rem; }
+.sofia-story img { border-radius: 0.5rem; max-height: 10rem; object-fit: cover; width: 100%; }
+.sofia-story h3 { font-size: 1.1rem; margin: 0.5rem 0 0.25rem; }
+
 /* "И n други групи" after the group boxes on the home page */
 .sofia-more-groups .group i { display: block; height: 50px; line-height: 50px; font-size: 40px; color: #000; }
 .sofia-more-groups:hover .group-name { text-decoration: underline; }

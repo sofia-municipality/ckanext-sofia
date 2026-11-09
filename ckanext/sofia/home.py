@@ -13,8 +13,9 @@ from ckanext.sofia import access
 
 SECTIONS_OPTION = "ckanext.sofia.home.sections"
 # Sections that exist, in the default order
-AVAILABLE_SECTIONS = ["counters", "groups", "datasets", "intro"]
-DEFAULT_SECTIONS = list(AVAILABLE_SECTIONS)
+AVAILABLE_SECTIONS = ["counters", "groups", "datasets", "stories", "intro"]
+# Sections that need another plugin
+SECTION_PLUGINS = {"stories": "showcase"}
 
 CACHE_SECONDS = 300
 _cache = {}
@@ -32,14 +33,17 @@ def _cached(key, load):
 
 
 def available_sections():
-    return list(AVAILABLE_SECTIONS)
+    """The sections that can be shown, in the default order."""
+    return [name for name in AVAILABLE_SECTIONS
+            if name not in SECTION_PLUGINS or plugins.plugin_loaded(SECTION_PLUGINS[name])]
 
 
 def home_sections():
     """Names of the sections to show, in order."""
+    available = available_sections()
     configured = tk.config.get(SECTIONS_OPTION)
-    names = configured.split() if configured else DEFAULT_SECTIONS
-    return [name for name in names if name in AVAILABLE_SECTIONS]
+    names = configured.split() if configured else available
+    return [name for name in names if name in available]
 
 
 def dataset_counts():
@@ -89,6 +93,7 @@ def section_labels():
         "counters": tk._("Dataset counters"),
         "groups": tk._("Groups"),
         "datasets": tk._("Datasets: newest, popular, recently updated"),
+        "stories": tk._("Data stories"),
         "intro": tk._("Intro Text"),
     }
 
@@ -98,10 +103,11 @@ def sections_validator(value, context):
     if value is tk.missing or value is None:
         return value
     names = value if isinstance(value, list) else str(value).replace(",", " ").split()
-    unknown = [n for n in names if n not in AVAILABLE_SECTIONS]
+    available = available_sections()
+    unknown = [n for n in names if n not in available]
     if unknown:
         raise tk.Invalid(tk._("Unknown sections: {}. Available: {}").format(
-            ", ".join(unknown), ", ".join(AVAILABLE_SECTIONS)))
+            ", ".join(unknown), ", ".join(available)))
     seen = []
     for name in names:
         if name not in seen:
@@ -117,13 +123,38 @@ def update_config_schema(schema):
     return schema
 
 
+def data_stories(rows=3):
+    """Newest showcases, shown as "Истории с данни" (TS 2.2-A)."""
+    try:
+        result = tk.get_action("package_search")({}, {
+            "fq": "dataset_type:showcase", "rows": rows, "sort": "metadata_created desc"})
+    except (tk.ValidationError, tk.ObjectNotFound):
+        return []
+    stories = []
+    for story in result["results"]:
+        image = story.get("image_display_url") or story.get("image_url") or ""
+        if image and not image.startswith(("http://", "https://", "/")):
+            image = "/uploads/showcase/" + image
+        stories.append(dict(story, image_display_url=image))
+    return stories
+
+
 def group_count():
     """Number of groups, for "И n други групи" after the top 10."""
     return _cached("group_count", lambda: len(tk.get_action("group_list")({}, {})))
 
 
+@tk.chained_helper
+def build_nav_main(next_helper, *args):
+    """No main menu tab for the data stories (ckanext-showcase adds one): the
+    home page shows them, and the menu has the calendar instead."""
+    return next_helper(*[item for item in args if item[0] != "showcase_blueprint.index"])
+
+
 def get_helpers():
     return {
+        "sofia_data_stories": data_stories,
+        "build_nav_main": build_nav_main,
         "sofia_home_section_labels": section_labels,
         "sofia_newest_datasets": newest_datasets,
         "sofia_popular_datasets": popular_datasets,

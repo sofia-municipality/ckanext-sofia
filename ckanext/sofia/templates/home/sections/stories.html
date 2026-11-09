@@ -1,0 +1,23 @@
+{# TS 2.2-A: "Истории с данни" (ckanext-showcase) #}
+{% set stories = h.sofia_data_stories(3) %}
+<section class="sofia-home-block" id="stories">
+  <div class="container">
+    <h2>{{ _('Data stories') }}</h2>
+    {% if stories %}
+      <div class="row sofia-stories">
+        {% for story in stories %}
+          <div class="col-md-4">
+            <a class="sofia-story" href="{{ h.url_for('showcase_blueprint.read', id=story.name) }}">
+              {% if story.image_display_url %}<img src="{{ story.image_display_url }}" alt="" class="img-fluid">{% endif %}
+              <h3>{{ story.title or story.name }}</h3>
+              {% if story.notes %}<p class="text-muted">{{ h.markdown_extract(story.notes, extract_length=140) }}</p>{% endif %}
+            </a>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="empty">{{ _('No data stories yet.') }}</p>
+    {% endif %}
+    <p><a href="{{ h.url_for('showcase_blueprint.index') }}">{{ _('All data stories') }} &rarr;</a></p>
+  </div>
+</section>

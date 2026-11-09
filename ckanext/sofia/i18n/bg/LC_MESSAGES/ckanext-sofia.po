@@ -1525,6 +1525,135 @@ msgstr "Все още няма записани прегледи."
 msgid "Public datasets only. Updated every 5 minutes."
 msgstr "Само публичните набори. Обновява се на всеки 5 минути."
 
+msgid "Showcases"
+msgstr "Истории с данни"
+
+msgid "Add Showcase"
+msgstr "Добавяне на история с данни"
+
+msgid "Add to showcase"
+msgstr "Добави към история с данни"
+
+msgid "Add to Showcase"
+msgstr "Добави към история с данни"
+
+msgid "Are you sure you want to delete showcase - {showcase_name}?"
+msgstr "Сигурни ли сте, че искате да изтриете историята с данни „{showcase_name}“?"
+
+msgid "Are you sure you want to delete this showcase?"
+msgstr "Сигурни ли сте, че искате да изтриете тази история с данни?"
+
+msgid "Are you sure you want to remove this user as a Showcase Admin - {name}?"
+msgstr "Сигурни ли сте, че искате да премахнете {name} като администратор на истории с данни?"
+
+msgid "Are you sure you want to remove this user from the Showcase Admin list?"
+msgstr "Сигурни ли сте, че искате да премахнете потребителя от администраторите на истории с данни?"
+
+msgid "Associate this showcase with this dataset"
+msgstr "Свържете историята с данни с този набор"
+
+msgid "Create a Showcase"
+msgstr "Създаване на история с данни"
+
+msgid "Create Showcase"
+msgstr "Създаване на история с данни"
+
+msgid "Datasets available to add to this showcase"
+msgstr "Набори, които могат да се добавят към историята"
+
+msgid "Datasets in Showcase"
+msgstr "Набори в историята"
+
+msgid "Datasets in this showcase"
+msgstr "Набори в тази история"
+
+msgid "Edit showcase"
+msgstr "Редакция на историята с данни"
+
+msgid "eg. my-showcase"
+msgstr "напр. moya-istoriya"
+
+msgid "Manage Showcase Admins"
+msgstr "Администратори на истории с данни"
+
+msgid "No showcases found"
+msgstr "Няма намерени истории с данни"
+
+msgid "No showcases found for '{query}'"
+msgstr "Няма намерени истории с данни за „{query}“"
+
+msgid "Remove dataset from this showcase"
+msgstr "Премахни набора от тази история"
+
+msgid "Remove from Showcase"
+msgstr "Премахни от историята"
+
+msgid "Search showcases..."
+msgstr "Търсене в историите с данни..."
+
+msgid "Showcase Admins"
+msgstr "Администратори на истории с данни"
+
+msgid "Showcase Config"
+msgstr "Настройки на историите с данни"
+
+msgid "Showcases featuring {dataset_name}"
+msgstr "Истории с данни с набора {dataset_name}"
+
+msgid "Showcases - Manage datasets"
+msgstr "Истории с данни – управление на наборите"
+
+msgid "There are currently no Showcase Admins."
+msgstr "Все още няма администратори на истории с данни."
+
+msgid "There are no Datasets in this Showcase"
+msgstr "В тази история няма набори"
+
+msgid "There are no showcases that feature this dataset"
+msgstr "Няма истории с данни с този набор"
+
+msgid "This showcase has no datasets associated to it"
+msgstr "Тази история няма свързани набори"
+
+msgid "This showcase has no description"
+msgstr "Тази история няма описание"
+
+msgid "To make an existing user a Showcase Admin, search for their username below."
+msgstr "За да направите потребител администратор на истории с данни, потърсете името му по-долу."
+
+msgid "Update Showcase"
+msgstr "Запази историята"
+
+msgid "View showcase"
+msgstr "Към историята"
+
+msgid "View {showcase_title}"
+msgstr "Към {showcase_title}"
+
+msgid "What are Showcases?"
+msgstr "Какво са историите с данни?"
+
+msgid "The user is now a Showcase Admin"
+msgstr "Потребителят вече е администратор на истории с данни"
+
+msgid "The dataset has been removed from the showcase."
+msgstr "Наборът е премахнат от историята."
+
+msgid "The dataset has been added to the showcase."
+msgstr "Наборът е добавен към историята."
+
+msgid "Datasets have been used to build apps, websites and visualizations. They've been featured in articles, and written about in news reports and blog posts. Showcases collect together the best examples of datasets in use, to provide further insight, ideas, and inspiration."
+msgstr "Историите с данни показват как наборите от портала се използват в приложения, сайтове, визуализации, статии и анализи – за повече идеи и вдъхновение."
+
+msgid "Data stories"
+msgstr "Истории с данни"
+
+msgid "No data stories yet."
+msgstr "Все още няма истории с данни."
+
+msgid "All data stories"
+msgstr "Всички истории с данни"
+
 #, python-brace-format
 msgid "{number} more group"
 msgid_plural "{number} more groups"
