@@ -1,0 +1,6 @@
+{# The site's intro text (/ckan-admin/config) #}
+{% if g.site_intro_text %}
+  <div class="content">
+    {{ h.render_markdown(g.site_intro_text) }}
+  </div>
+{% endif %}

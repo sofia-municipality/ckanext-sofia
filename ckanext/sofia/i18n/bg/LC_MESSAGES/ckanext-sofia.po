@@ -1308,3 +1308,45 @@ msgstr "Заявете данни"
 
 msgid "Report a problem"
 msgstr "Сигнализирайте за проблем"
+
+msgid "Datasets"
+msgstr "Набори от данни"
+
+msgid "Newest datasets"
+msgstr "Най-нови набори"
+
+msgid "No datasets found"
+msgstr "Няма намерени набори"
+
+msgid "Dataset counters"
+msgstr "Броячи на наборите"
+
+msgid "Groups"
+msgstr "Групи"
+
+msgid "Unknown sections: {}. Available: {}"
+msgstr "Непознати раздели: {}. Налични: {}"
+
+msgid "Home page sections"
+msgstr "Раздели на началната страница"
+
+msgid "Names separated by spaces, in the order to show them; leave a name out to hide its section. Available:"
+msgstr "Имена, разделени с интервал, в реда на показване; пропуснете име, за да скриете раздела. Налични:"
+
+#, python-brace-format
+msgid "{number} more group"
+msgid_plural "{number} more groups"
+msgstr[0] "{number} друга група"
+msgstr[1] "{number} други групи"
+
+msgid "Newest"
+msgstr "Най-нови"
+
+msgid "Popular"
+msgstr "Популярни"
+
+msgid "Datasets: newest, popular, recently updated"
+msgstr "Набори от данни: нови, популярни, последно актуализирани"
+
+msgid "datasets"
+msgstr "набора от данни"

@@ -17,79 +17,23 @@
         </form>
         <div class="subtitle">
           <h2>{{g.site_description}}</h2>
+          {# The counters in the hero, under the title (when the section is on) #}
+          {% if 'counters' in h.sofia_home_sections() %}
+            {% include 'home/sections/counters.html' %}
+          {% endif %}
         </div>
       </div>
     </div>
   </div>
   
-  <div class="groups-banner">
-    <div class="container groups">
-        {% set groups = h.groups() %}
-          {% for group in groups %}
-          <a href="/group/{{group.name}}">
-          <div class="group">
-            <img src={{group.image_display_url}}></img>
-            <p class="group-name">{{group.display_name}}</p>
-            <p class="group-sets">{{group.package_count}}</p>
-          </div>
-          </a>
-          {% endfor %}
-    </div>
-  </div>
-  <div class="content">
-    {{g.site_intro_text}}
-  </div>
-
-  <!--
-    {# Popular Datasets #}
-    <section class="dataset-section popular-datasets">
-      <h2>{{ _('Most Popular Datasets') }}</h2>
-      <div class="dataset-list">
-        {% set popular_datasets = h.popular_datasets() %}
-        {% if popular_datasets %}
-          {% for package in popular_datasets %}
-            {{ package.title }}
-          {% endfor %}
-        {% else %}
-          <p class="empty">{{ _('No popular datasets found') }}</p>
-        {% endif %}
-      </div>
-    </section>
-
-    {# Newest Datasets #}
-    <section class="dataset-section newest-datasets">
-      <h2>{{ _('Newest Datasets') }}</h2>
-      <div class="dataset-list">
-        {% set newest_datasets = h.newest_datasets() %}
-        {% if newest_datasets %}
-          {% for package in newest_datasets %}
-            {{ package.title }}
-          {% endfor %}
-        {% else %}
-          <p class="empty">{{ _('No newest datasets found') }}</p>
-        {% endif %}
-      </div>
-    </section>
-
-    {# Recently Updated Datasets #}
-    <section class="dataset-section updated-datasets">
-      <h2>{{ _('Recently Updated') }}</h2>
-      <div class="dataset-list">
-        {% set updated_datasets = h.recently_updated_datasets() %}
-        {% if updated_datasets %}
-          {% for package in updated_datasets %}
-            {{ package.title }}
-          {% endfor %}
-        {% else %}
-          <p class="empty">{{ _('No recently updated datasets found') }}</p>
-        {% endif %}
-      </div>
-    </section>
-  -->
-  </div>
-  <div>
-
-  </div>
+  {#
+    The sections below the banner, in the order of ckanext.sofia.home.sections
+    (see home.py); each one is home/sections/<name>.html. The counters are in
+    the banner itself.
+  #}
+  {% for section in h.sofia_home_sections() if section != 'counters' %}
+    {% include 'home/sections/' ~ section ~ '.html' ignore missing %}
+  {% endfor %}
 {% endblock %}
 
 {% block styles %}

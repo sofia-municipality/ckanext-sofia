@@ -1,0 +1,18 @@
+{% ckan_extends %}
+{% import "macros/form.html" as form %}
+
+{# TS 2.2-A "Важно": sysadmins show, hide and order the home page sections #}
+{% block admin_form %}
+  {{ super() }}
+  {% set labels = h.sofia_home_section_labels() %}
+  {{ form.input('ckanext.sofia.home.sections', id='field-sofia-home-sections',
+       label=_('Home page sections'),
+       value=data['ckanext.sofia.home.sections'] or h.sofia_home_sections()|join(' '),
+       error=(errors or {}).get('ckanext.sofia.home.sections'), classes=['control-medium']) }}
+  <div class="form-text text-muted sofia-home-sections-help">
+    {{ _('Names separated by spaces, in the order to show them; leave a name out to hide its section. Available:') }}
+    {% for name in h.sofia_home_available_sections() %}
+      <code>{{ name }}</code> ({{ labels.get(name, name) }}){% if not loop.last %},{% endif %}
+    {% endfor %}
+  </div>
+{% endblock %}

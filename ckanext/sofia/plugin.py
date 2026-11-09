@@ -4,7 +4,7 @@ from ckan.lib import datapreview
 from ckan.lib.helpers import url_for
 from ckan.lib.plugins import DefaultTranslation
 from ckanext.sofia.logic import action, auth
-from ckanext.sofia import access, datatables, geojson, links, request_link, restricted, views
+from ckanext.sofia import access, datatables, geojson, home, links, request_link, restricted, views
 
 class SofiaPlugin(plugins.SingletonPlugin, DefaultTranslation):
     plugins.implements(plugins.ITranslation)
@@ -71,6 +71,9 @@ class SofiaPlugin(plugins.SingletonPlugin, DefaultTranslation):
         return views.get_blueprints()
 
     # IConfigurer
+    def update_config_schema(self, schema):
+        return home.update_config_schema(schema)
+
     def update_config(self, config_):
         toolkit.add_template_directory(config_, 'templates')
         toolkit.add_public_directory(config_, 'public')
@@ -94,6 +97,7 @@ class SofiaPlugin(plugins.SingletonPlugin, DefaultTranslation):
         helpers = dict(access.get_helpers())
         helpers.update(request_link.get_helpers())
         helpers.update(links.get_helpers())
+        helpers.update(home.get_helpers())
         helpers.update({
             'popular_datasets': self.popular_datasets,
             'newest_datasets': self.newest_datasets,

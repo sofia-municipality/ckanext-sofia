@@ -227,3 +227,72 @@
 /* Report a problem (TS 2.2-B) */
 .sofia-report-issue { color: #b91c1c; }
 .sofia-report-issue-action { align-self: center; margin-left: 0.5rem; }
+
+/* Home page counters (TS 2.2-A) */
+.sofia-counters { padding: 2rem 0; background: #fff; border-bottom: 1px solid #e2e8f0; }
+.sofia-counters .container { display: flex; justify-content: center; }
+.sofia-counters-sum { display: inline-flex; flex-direction: column; align-items: stretch; max-width: 100%; }
+.sofia-counter-levels { display: flex; flex-wrap: wrap; justify-content: center; padding-top: 0.75rem; }
+.sofia-counter {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 0 2rem; color: #2a3e96; text-decoration: none; line-height: 1.1;
+}
+.sofia-counter + .sofia-counter { border-left: 1px solid #cbd5e1; }
+.sofia-counter-value { font-size: 1.75rem; font-weight: 700; }
+.sofia-counter-label { margin-top: 0.25rem; font-size: 0.95rem; color: #475569; }
+/* The total, over a thicker line */
+.sofia-counter-total {
+  display: flex; justify-content: center; align-items: baseline; gap: 0.6rem;
+  padding-bottom: 0.4rem; border-bottom: 3px solid #2a3e96; color: #2a3e96; text-decoration: none;
+}
+.sofia-counter-total .sofia-counter-value { font-size: 2.5rem; font-weight: 800; }
+.sofia-counter-total .sofia-counter-label { font-size: 1.05rem; font-weight: 600; color: #1e293b; }
+.sofia-counter:hover, .sofia-counter-total:hover { text-decoration: none; color: #1e2d6e; }
+.sofia-counter:hover .sofia-counter-label, .sofia-counter-total:hover .sofia-counter-label { text-decoration: underline; }
+@media (max-width: 575px) {
+  .sofia-counter { padding: 0 1rem; }
+}
+
+/* The counters in the dark band of the hero, under the title */
+.hero-content .sofia-counters { padding: 2rem 0 0; background: none; border: 0; }
+/* ... near the bottom of the photo */
+.hero-content .subtitle:has(.sofia-counters) { padding-bottom: 1.25rem; }
+.hero-content .sofia-counters .container { padding: 0; }
+.hero-content .sofia-counter, .hero-content .sofia-counter-total,
+.hero-content .sofia-counter-label, .hero-content .sofia-counter-total .sofia-counter-label {
+  color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+.hero-content .sofia-counter-label { opacity: 0.9; }
+.hero-content .sofia-counter + .sofia-counter { border-left-color: rgba(255, 255, 255, 0.45); }
+.hero-content .sofia-counter-total { border-bottom-color: #fff; }
+.hero-content .sofia-counter:hover, .hero-content .sofia-counter-total:hover { color: #fff; }
+
+
+/* Home page dataset blocks (TS 2.2-A) */
+/* Each home page section is a card on a light grey background */
+.sofia-home-block { padding: 0.75rem 0; background: #f1f5f9; }
+:not(.sofia-home-block) + .sofia-home-block { padding-top: 1.5rem; }
+.sofia-home-block > .container {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+.sofia-home-block h2 { font-size: 1.5rem; margin-bottom: 0.75rem; }
+.sofia-group-filter { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 1rem 0 0.75rem; }
+.sofia-group-filter .badge { text-decoration: none; font-weight: 500; font-size: 0.9rem; padding: 0.45em 0.8em; }
+.sofia-dataset-block-list { list-style: none; padding: 0; margin: 0; }
+.sofia-dataset-block-list li { padding: 0.4rem 0; border-bottom: 1px solid #e2e8f0; }
+.sofia-dataset-block-list li .text-muted { margin-left: 0.5rem; }
+
+/* "И n други групи" after the group boxes on the home page */
+.sofia-more-groups .group i { display: block; height: 50px; line-height: 50px; font-size: 40px; color: #000; }
+.sofia-more-groups:hover .group-name { text-decoration: underline; }
+
+/* Newest / popular / recently updated: tabs of one home page section */
+.sofia-dataset-tabs { margin-bottom: 0.75rem; }
+/* CKAN's main.css hides every .tab-content when JavaScript runs */
+.js .sofia-home-block .tab-content { display: block; }
+.sofia-dataset-tabs .nav-link { font-size: 1.1rem; font-weight: 600; color: #475569; }
+.sofia-dataset-tabs .nav-link.active { color: #1e293b; }

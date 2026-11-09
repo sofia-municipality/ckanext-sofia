@@ -1,0 +1,39 @@
+{#
+  TS 2.2-A: newest (optionally of one group, ?group=<name>), most viewed and
+  recently updated datasets - one section, a tab each
+#}
+{% set group = request.args.get('group') %}
+{% set tabs = [
+  ('newest', _('Newest'), h.sofia_newest_datasets(group), 'metadata_created'),
+  ('popular', _('Popular'), h.sofia_popular_datasets(), 'metadata_modified'),
+  ('updated', _('Recently Updated'), h.sofia_recently_updated_datasets(), 'metadata_modified'),
+] %}
+<section class="sofia-home-block" id="datasets">
+  <div class="container">
+    <h2>{{ _('Datasets') }}</h2>
+    <ul class="nav nav-tabs sofia-dataset-tabs" role="tablist">
+      {% for name, label, datasets, date_field in tabs %}
+        <li class="nav-item" role="presentation">
+          <button class="nav-link{{ ' active' if loop.first }}" id="datasets-{{ name }}-tab" type="button" role="tab"
+                  data-bs-toggle="tab" data-bs-target="#datasets-{{ name }}"
+                  aria-controls="datasets-{{ name }}" aria-selected="{{ 'true' if loop.first else 'false' }}">{{ label }}</button>
+        </li>
+      {% endfor %}
+    </ul>
+    <div class="tab-content">
+      {% for name, label, datasets, date_field in tabs %}
+        <div class="tab-pane fade{{ ' show active' if loop.first }}" id="datasets-{{ name }}" role="tabpanel" aria-labelledby="datasets-{{ name }}-tab">
+          {% if name == 'newest' %}
+            <nav class="sofia-group-filter">
+              <a class="badge {{ 'bg-primary' if not group else 'bg-light text-dark' }}" href="{{ h.url_for('home.index') }}#datasets">{{ _('All') }}</a>
+              {% for g_ in h.groups() %}
+                <a class="badge {{ 'bg-primary' if group == g_.name else 'bg-light text-dark' }}" href="{{ h.url_for('home.index', group=g_.name) }}#datasets">{{ g_.display_name }}</a>
+              {% endfor %}
+            </nav>
+          {% endif %}
+          {% snippet 'home/snippets/dataset_block.html', datasets=datasets, date_field=date_field %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>

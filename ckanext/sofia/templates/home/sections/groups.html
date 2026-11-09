@@ -1,0 +1,24 @@
+{# Top 10 groups by number of datasets, and a link to the others #}
+<div class="groups-banner">
+  <div class="container groups">
+    {% set groups = h.groups() %}
+    {% for group in groups %}
+      <a href="{{ h.url_for('group.read', id=group.name) }}">
+        <div class="group">
+          <img src="{{ group.image_display_url }}" alt="">
+          <p class="group-name">{{ group.display_name }}</p>
+          <p class="group-sets">{{ group.package_count }}</p>
+        </div>
+      </a>
+    {% endfor %}
+    {% set more = h.sofia_group_count() - groups|length %}
+    {% if more > 0 %}
+      <a class="sofia-more-groups" href="{{ h.url_for('group.index') }}">
+        <div class="group">
+          <i class="fa fa-ellipsis-h" aria-hidden="true"></i>
+          <p class="group-name">{{ ungettext('{number} more group', '{number} more groups', more).format(number=more) }}</p>
+        </div>
+      </a>
+    {% endif %}
+  </div>
+</div>

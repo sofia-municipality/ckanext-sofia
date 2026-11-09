@@ -1,0 +1,20 @@
+{# TS 2.2-A: number of datasets - the total, and under a line how many per access level #}
+{% set counts = h.sofia_dataset_counts() %}
+<section class="sofia-counters">
+  <div class="container">
+    <div class="sofia-counters-sum">
+      <a class="sofia-counter-total" href="{{ h.url_for('dataset.search') }}">
+        <span class="sofia-counter-value">{{ counts.total }}</span>
+        <span class="sofia-counter-label">{{ _('datasets') }}</span>
+      </a>
+      <div class="sofia-counter-levels">
+        {% for level in ('open', 'on_request', 'paid') %}
+          <a class="sofia-counter" href="{{ h.url_for('dataset.search', access_level=level) }}">
+            <span class="sofia-counter-value">{{ counts[level] }}</span>
+            <span class="sofia-counter-label">{{ h.sofia_access_level_label(level)|lower }}</span>
+          </a>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>

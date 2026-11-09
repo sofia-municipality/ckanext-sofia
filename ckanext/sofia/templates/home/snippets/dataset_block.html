@@ -1,0 +1,22 @@
+{#
+  A list of datasets on the home page.
+
+  datasets - dataset dicts
+  date_field - metadata_created or metadata_modified, shown next to each
+#}
+{% if datasets %}
+  <ul class="sofia-dataset-block-list">
+    {% for package in datasets %}
+      <li>
+        <a href="{{ h.url_for(package.type ~ '.read', id=package.name) }}">{{ h.dataset_display_name(package) }}</a>
+        {% snippet 'snippets/access_level_badge.html', pkg=package %}
+        <span class="text-muted small">
+          {% if package.organization %}{{ package.organization.title or package.organization.name }} · {% endif %}
+          {{ h.render_datetime(package[date_field]) }}
+        </span>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p class="empty">{{ _('No datasets found') }}</p>
+{% endif %}
