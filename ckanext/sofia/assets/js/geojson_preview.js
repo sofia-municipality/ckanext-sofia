@@ -10,6 +10,11 @@
  *   time the page is visible, get a "large resource" message with a button
  *   that loads them anyway, without the size and time limits. Features are
  *   drawn in short slices so the budget can be checked.
+ * - Features with simplestyle properties (stroke, fill, marker-color...) are
+ *   drawn in those colors, the rest in the default style.
+ *   https://github.com/mapbox/simplestyle-spec/tree/master/1.1.0
+ * - Parking zone files show only the active green and blue zones, in their
+ *   color.
  */
 ckan.module('sofia-geojson-preview', function (jQuery) {
   "use strict";
@@ -51,6 +56,66 @@ ckan.module('sofia-geojson-preview', function (jQuery) {
   // turned out not to be GeoJSON. Also in
   // templates/package/snippets/resource_view.html
   var NOT_GEOJSON_KEY = "sofia-not-geojson:";
+
+  // Width and height in px of the pins for simplestyle's marker-size
+  var PIN_SIZES = {small: [20, 33], medium: [25, 41], large: [32, 52]};
+
+  // Colors of the parking zones
+  var ZONE_COLORS = {"зелена": "#1e8e3e", "синя": "#1a56c4"};
+
+  // Columns of the parking zone files (Sofiaplan's zoni_parkirane) with the
+  // zone's name. Only these: in other files "зелена зона" can be land use.
+  var ZONE_COLUMNS = ["main_zone", "razshireni"];
+
+  // Column that marks the zones that are only planned
+  var ZONE_STATUS_COLUMN = "razshire_1";
+
+  // For a feature of a parking zone file, the color of an active green or
+  // blue zone, or null for anything else in it: planned zones, other colors
+  // and areas outside the zones. Undefined for features of other files.
+  function zoneColor(properties) {
+    var column = ZONE_COLUMNS.filter(function (name) {
+      return Object.prototype.hasOwnProperty.call(properties, name);
+    })[0];
+    if (!column) {
+      return undefined;
+    }
+    if (/^\s*предложение/i.test(properties[ZONE_STATUS_COLUMN] || "")) {
+      return null;
+    }
+    var match = /^["„“«\s]*(зелена|синя)\s+зона(?![а-я])/i.exec(properties[column] || "");
+    return match ? ZONE_COLORS[match[1].toLowerCase()] : null;
+  }
+
+  // A color from a feature's properties as CSS, or null when it isn't one.
+  // Besides simplestyle's hex with or without "#", accepts #rgba, #rrggbbaa,
+  // rgb(), hsl() and color names. Colors go into the pins' HTML, so nothing
+  // but these patterns may pass.
+  function parseColor(value) {
+    if (typeof value !== "string") {
+      return null;
+    }
+    value = value.trim();
+    var hex = /^(?:#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})|([0-9a-f]{3}|[0-9a-f]{6}))$/i.exec(value);
+    if (hex) {
+      return "#" + (hex[1] || hex[2]);
+    }
+    if (/^(?:[a-z]+|(?:rgb|hsl)a?\([\d\s.,%\/-]+\))$/i.test(value) &&
+        !/^(?:inherit|initial|unset|revert|currentcolor)$/i.test(value) &&
+        window.CSS && CSS.supports("color", value)) {
+      return value;
+    }
+    return null;
+  }
+
+  // A number between 0 and max from a feature's properties, or null
+  function parseNumber(value, max) {
+    if (typeof value === "string" ? value.trim() === "" : typeof value !== "number") {
+      return null;
+    }
+    var number = Number(value);
+    return number >= 0 && number <= max ? number : null;
+  }
 
   // Thrown to stop loading. "not_geojson" removes the view, the other
   // reasons show one of the messages above.
@@ -436,7 +501,16 @@ ckan.module('sofia-geojson-preview', function (jQuery) {
       var batch = 200;
 
       var layer = L.Proj.geoJson(null, {
-        style: self.options.style,
+        filter: function (feature) {
+          return zoneColor(feature.properties || {}) !== null;
+        },
+        style: function (feature) {
+          return self._style(feature);
+        },
+        pointToLayer: function (feature, latlng) {
+          var icon = self._pinIcon(feature);
+          return L.marker(latlng, icon ? {icon: icon} : {});
+        },
         onEachFeature: function (feature, featureLayer) {
           self._bindPopup(feature, featureLayer);
         }
@@ -509,6 +583,75 @@ ckan.module('sofia-geojson-preview', function (jQuery) {
         }
         step();
       });
+    },
+
+    // The default style, then the parking zone's color, then the
+    // feature's simplestyle properties over it.
+    // A color without an opacity gets simplestyle's: the default style's is
+    // too faint to show the color.
+    _style: function (feature) {
+      var properties = feature.properties || {};
+      var style = jQuery.extend({}, this.options.style);
+      var zone = zoneColor(properties);
+      var stroke = parseColor(properties["stroke"]);
+      var strokeOpacity = parseNumber(properties["stroke-opacity"], 1);
+      var strokeWidth = parseNumber(properties["stroke-width"], 100);
+      var fill = parseColor(properties["fill"]);
+      var fillOpacity = parseNumber(properties["fill-opacity"], 1);
+
+      if (zone) {
+        style.color = zone;
+        style.fillOpacity = 0.4;
+      }
+      if (stroke) {
+        style.color = stroke;
+        style.opacity = 1;
+      }
+      if (strokeOpacity !== null) {
+        style.opacity = strokeOpacity;
+      }
+      if (strokeWidth !== null) {
+        style.weight = strokeWidth;
+        // An SVG stroke of width 0 is off, but a canvas one is not
+        style.stroke = strokeWidth > 0;
+      }
+      if (fill) {
+        style.fillColor = fill;
+        style.fillOpacity = 0.6;
+      }
+      if (fillOpacity !== null) {
+        style.fillOpacity = fillOpacity;
+      }
+      return style;
+    },
+
+    // A pin in the feature's marker-color, or null to use Leaflet's own.
+    // Leaflet's pin is an image, which can't be recolored. Points with the
+    // same color and size share an icon.
+    _pinIcon: function (feature) {
+      var properties = feature.properties || {};
+      var color = parseColor(properties["marker-color"]);
+      if (!color) {
+        return null;
+      }
+      var sizeName = properties["marker-size"];
+      var size = PIN_SIZES.hasOwnProperty(sizeName) ? PIN_SIZES[sizeName] : PIN_SIZES.medium;
+      var key = color + " " + size[0];
+
+      this.pinIcons = this.pinIcons || {};
+      if (!this.pinIcons[key]) {
+        this.pinIcons[key] = L.divIcon({
+          className: "geojson-pin",
+          html: '<svg viewBox="0 0 25 41" width="' + size[0] + '" height="' + size[1] + '" aria-hidden="true">' +
+            '<path d="M12.5 0.5a12 12 0 0 0-12 12c0 8.5 12 28 12 28s12-19.5 12-28a12 12 0 0 0-12-12z" ' +
+            'fill="' + color + '" stroke="#000" stroke-opacity="0.4"/>' +
+            '<circle cx="12.5" cy="12.5" r="4.5" fill="#fff"/></svg>',
+          iconSize: size,
+          iconAnchor: [size[0] / 2, size[1]],
+          popupAnchor: [0, -size[1] + 7]
+        });
+      }
+      return this.pinIcons[key];
     },
 
     _bindPopup: function (feature, layer) {

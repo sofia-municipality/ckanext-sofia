@@ -44,3 +44,8 @@
     transform: rotate(360deg);
   }
 }
+
+/* Pins in the features' own marker-color (see js/geojson_preview.js) */
+.geojson-pin svg {
+  display: block;
+}
