@@ -1266,3 +1266,9 @@ msgstr "Показване на информация за обекта при п
 
 msgid "Feature style descriptor"
 msgstr "Описание на стила на обектите"
+
+msgid "Change password"
+msgstr "Промяна на паролата"
+
+msgid "Request Reset"
+msgstr "Заяви нова парола"
